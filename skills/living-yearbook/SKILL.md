@@ -37,3 +37,5 @@ Open preview/index.html. The sample is fictional. Start real work with init with
 Check the actual rendered result, both languages, the shortest and longest month, one detail, persisted marks, reduced motion and keyboard operation. Test publication separately from the local preview. Report evidence, uncertainties and which version is live. Building a ZIP does not publish it.
 
 For opt-in matching, branded guides, art prompts or poster options, use [personality configuration](references/community.md#personality-configuration--v04). Simulate before release.
+
+For a release of the bundled starter use the [browser matrix](references/qa.md), then review screenshots manually. Keep evidence private for real projects.

@@ -16,3 +16,6 @@ release*/
 *.sqlite*
 *.db
 *.pem
+
+qa-report*/
+playwright-report/

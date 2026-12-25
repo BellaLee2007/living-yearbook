@@ -17,3 +17,22 @@ jobs:
       - run: node --check skills/living-yearbook/assets/site/app.js
       - run: python -m unittest discover -s tests -v
       - run: node tests/persona.cjs
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r skills/living-yearbook/scripts/requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python skills/living-yearbook/scripts/yearbook.py build skills/living-yearbook/assets/sample --out preview
+      - run: python skills/living-yearbook/scripts/visual_qa.py preview --out qa-report --sample
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lantern-browser-matrix
+          path: qa-report
+          retention-days: 5
