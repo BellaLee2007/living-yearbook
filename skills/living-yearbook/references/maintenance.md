@@ -15,3 +15,27 @@ For a kit project, duplicate the source directory or use version control. Add ap
 5. Check the production URL and latest changed asset, then verify a visible change in a browser. Check any read-only feed without posting. If the public build is wrong, stop, compare versions and use the retained release or host rollback with appropriate authorization.
 
 An authorized emergency takedown should also consider caches, historic deployments and public Git history. Removing a card from the UI alone leaves its assets accessible.
+
+## Snapshots and new editions · v0.7
+
+Run from the skill folder. Use new destinations outside the private project. For a custom starter pass --kit to snapshot. The template must preserve the data script and output layout.
+
+    python scripts/release.py snapshot BOOK --out PRIVATE/release-a
+    python scripts/release.py verify PRIVATE/release-a
+    python scripts/release.py snapshot BOOK --out PRIVATE/release-b
+    python scripts/release.py compare PRIVATE/release-a PRIVATE/release-b
+    python scripts/release.py restore PRIVATE/release-a --out recovered-site
+    python scripts/release.py rollover BOOK --year 2027 --out PRIVATE/book-2027
+
+Take the second snapshot after editing the source. Review added, edited and removed IDs, storageKeyChanged, numbersChanged and filesChanged. Marks also depend on the browser and origin. Only the site/ subdirectory is publishable. Store the SHA-256 manifest separately with trusted backups. Verification detects changed files against that manifest, without authenticating who wrote it. A snapshot only restores a built site. Back up book.json, media, custom templates, permissions, and any SQLite service separately. Recheck withdrawals and newer permissions before restoring a past edition to public view.
+
+Rollover requires a valid book and a later year. It keeps the book ID, theme and module choices except wall. Refill the title, letter, events, art, scoring and statistics. Reconfirm licenses and use a fresh database if enabling notes. New years have separate local marks.
+
+### Optional static deployment
+
+    python scripts/release.py deploy PRIVATE/release-b cloudflare PROJECT --branch main
+    python scripts/release.py deploy PRIVATE/release-b netlify SITE_ID
+
+Both commands only print a plan. Replace placeholders with a confirmed static destination and check the production branch. To upload, use an authorized account with the official wrangler or netlify CLI installed on PATH, sign in outside the project and append --publish. Netlify targets production. Cloudflare uses the named branch. Check account, project, HTTPS URL and the deployed content afterwards. A dry run does not test provider access. For rollback choose a retained, still-approved snapshot and repeat the same review.
+
+The helper refuses wall builds. Avoid targeting any existing full-stack site with the static CLI. Publish those projects via their own integrated pipeline to preserve server code, bindings and moderation.

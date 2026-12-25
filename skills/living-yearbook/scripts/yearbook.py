@@ -17,7 +17,7 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 MEDIA = re.compile(r"[A-Za-z0-9_-]+\.(?:jpg|jpeg|webp|png)", re.I)
 LANGS = ("en", "zh")
-THEMES = ("editorial", "scrapbook", "cinematic", "wrapped", "storybook", "museum", "minimal", "experimental")
+THEMES = ("editorial", "scrapbook", "cinematic", "wrapped", "storybook", "museum", "minimal", "experimental", "cyanotype", "sleeve", "sprint")
 MODULES = ("letter", "numbers", "album", "archive", "journey", "wall")
 
 
@@ -42,10 +42,15 @@ def save(path, data):
     Path(tmp.name).replace(path)
 
 
-def initialize(root, sample):
+EXAMPLES = ("lantern", "herbarium", "radio", "relay")
+
+
+def initialize(root, sample=False, example=None):
     require(not root.exists(), "Choose a new project folder")
-    if sample:
-        shutil.copytree(ASSETS / "sample", root)
+    if sample or example:
+        require(not (sample and example) and (sample or example in EXAMPLES), "Choose one example")
+        source = ASSETS / "sample" if sample or example == "lantern" else ASSETS / "examples" / example
+        shutil.copytree(source, root)
     else:
         (root / "media").mkdir(parents=True)
         empty = {lang: "" for lang in LANGS}
@@ -111,6 +116,7 @@ def inspect_images(root, events, dest=None):
             name = hashlib.sha256(payload).hexdigest()[:24] + ".webp"
             (dest / "media" / name).write_bytes(payload)
             event["image"] = "media/" + name
+            event.update(width=im.width, height=im.height)
 
 
 def validate(root, raw, dest=None):
@@ -243,7 +249,9 @@ def main():
         if action == "art-kit":
             cmd.add_argument("--out",type=Path,required=True)
         if action == "init":
-            cmd.add_argument("--sample", action="store_true", help="copy the fictional example")
+            fixture = cmd.add_mutually_exclusive_group()
+            fixture.add_argument("--sample", action="store_true", help="copy the fictional Lantern Club")
+            fixture.add_argument("--example", choices=EXAMPLES, help="copy a complete fictional edition")
         if action in ("build", "package"):
             cmd.add_argument("--out", type=Path, required=True, help="new folder or package ZIP path")
             cmd.add_argument("--kit", type=Path, default=ASSETS / "site")
@@ -256,7 +264,7 @@ def main():
     if args.action == "art-kit":
         illustration_kit(load(root/"book.json"), args.out, require)
     elif args.action == "init":
-        initialize(root, args.sample)
+        initialize(root, args.sample, args.example)
     elif args.action == "check":
         validate(root, load(root / "book.json"))
     elif args.action == "update":

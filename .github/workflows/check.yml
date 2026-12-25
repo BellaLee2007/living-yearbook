@@ -20,6 +20,10 @@ jobs:
       - run: node tests/persona.cjs
 
   browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        book: [lantern, herbarium, radio, relay]
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -29,11 +33,18 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r skills/living-yearbook/scripts/requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
-      - run: python skills/living-yearbook/scripts/yearbook.py build skills/living-yearbook/assets/sample --out preview
-      - run: python skills/living-yearbook/scripts/visual_qa.py preview --out qa-report --sample
+      - name: Build and test the selected book
+        env:
+          BOOK: ${{ matrix.book }}
+        run: |
+          python skills/living-yearbook/scripts/yearbook.py init book --example "$BOOK"
+          python skills/living-yearbook/scripts/yearbook.py build book --out preview
+          flags=()
+          if [ "$BOOK" = lantern ]; then flags+=(--sample); fi
+          python skills/living-yearbook/scripts/visual_qa.py preview --out qa-report "${flags[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: lantern-browser-matrix
+          name: browser-${{ matrix.book }}
           path: qa-report
           retention-days: 5

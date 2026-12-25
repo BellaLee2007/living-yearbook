@@ -1,0 +1,163 @@
+{
+  "id": "radio-club",
+  "year": 2026,
+  "title": {
+    "en": "Side B",
+    "zh": "唱片背面"
+  },
+  "letter": {
+    "en": "The red light outside Studio B went out in March. We kept knocking anyway. These are the four sounds we remember after the microphones went off.",
+    "zh": "三月，乙录音间门外的红灯坏了。进门前大家还是会敲两下。关掉话筒后，我们还记得这四种声音。"
+  },
+  "theme": "sleeve",
+  "modules": [
+    "letter",
+    "numbers",
+    "album",
+    "archive",
+    "journey"
+  ],
+  "numbers": [
+    {
+      "id": "stat",
+      "value": 127,
+      "approved": true,
+      "source": "Fictional editorial record",
+      "caption": {
+        "en": "seconds of rain made it into the last broadcast.",
+        "zh": "秒的雨声，被留在了最后一期节目里。"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "radio-1",
+      "approved": true,
+      "date": "2026-03-04",
+      "source": "Fictional journal 03-04",
+      "title": {
+        "en": "Two knocks",
+        "zh": "两声敲门"
+      },
+      "body": {
+        "en": "Nobody remembered to edit them out. Two knocks became our opening cue for the rest of the term.",
+        "zh": "那两声敲门忘了剪掉。后来，一整个学期的开场都沿用了它。"
+      },
+      "image": "radio-0.webp",
+      "alt": {
+        "en": "A vinyl record with a sunset label on lilac",
+        "zh": "丁香色唱片套与落日标签"
+      },
+      "traits": [
+        "type-0"
+      ],
+      "common": false
+    },
+    {
+      "id": "radio-2",
+      "approved": true,
+      "date": "2026-03-17",
+      "source": "Fictional journal 03-17",
+      "title": {
+        "en": "Green light",
+        "zh": "绿灯响了"
+      },
+      "body": {
+        "en": "We stood at the crossing with a recorder for twenty minutes. The best take has a bicycle bell in it.",
+        "zh": "举着录音笔在路口站了二十分钟。最好的一条里，恰好有一声自行车铃。"
+      },
+      "image": "radio-1.webp",
+      "alt": {
+        "en": "Blue label on an apricot sleeve",
+        "zh": "杏色封套上的蓝标唱片"
+      },
+      "traits": [
+        "type-1"
+      ],
+      "common": false
+    },
+    {
+      "id": "radio-3",
+      "approved": true,
+      "date": "2026-08-28",
+      "source": "Fictional journal 08-28",
+      "title": {
+        "en": "Keep the laugh",
+        "zh": "笑声别剪"
+      },
+      "body": {
+        "en": "The weather reader said “a chance of sandwiches”. We put the outtake at the end of the summer tape.",
+        "zh": "天气预报念成了「局部有三明治」。我们把这段放在了夏天那盘磁带的末尾。"
+      },
+      "image": "radio-2.webp",
+      "alt": {
+        "en": "Record with a yellow label on pink",
+        "zh": "粉色底上的黄标唱片"
+      },
+      "traits": [
+        "type-2"
+      ],
+      "common": false
+    },
+    {
+      "id": "radio-4",
+      "approved": true,
+      "date": "2026-12-10",
+      "source": "Fictional journal 12-10",
+      "title": {
+        "en": "Rain on the roof",
+        "zh": "屋顶的雨"
+      },
+      "body": {
+        "en": "We opened the window for the last two minutes. The printer ran out of paper seven seconds later and the rain got the whole room.",
+        "zh": "最后两分钟，我们把窗打开了。又过了七秒，打印机也没纸了。屋子里只剩下雨声。"
+      },
+      "image": "radio-3.webp",
+      "alt": {
+        "en": "Green sleeve with a violet record label",
+        "zh": "绿色封套与紫色唱片标签"
+      },
+      "traits": [
+        "type-1"
+      ],
+      "common": true
+    }
+  ],
+  "personality": {
+    "types": [
+      {
+        "id": "type-0",
+        "name": {
+          "en": "Night host",
+          "zh": "夜班主播"
+        },
+        "description": {
+          "en": "You like the quiet before a voice comes in.",
+          "zh": "你喜欢人声响起之前那两秒安静。"
+        }
+      },
+      {
+        "id": "type-1",
+        "name": {
+          "en": "Sound hunter",
+          "zh": "采声师"
+        },
+        "description": {
+          "en": "You can hear a whole street in a single sound.",
+          "zh": "你能从一个声音里听出一整条街。"
+        }
+      },
+      {
+        "id": "type-2",
+        "name": {
+          "en": "Tape editor",
+          "zh": "剪辑师"
+        },
+        "description": {
+          "en": "You kept the laugh between takes.",
+          "zh": "你把重录间隙的笑声也留了下来。"
+        }
+      }
+    ]
+  }
+}

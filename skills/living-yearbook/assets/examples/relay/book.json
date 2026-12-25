@@ -1,0 +1,163 @@
+{
+  "id": "relay-club",
+  "year": 2026,
+  "title": {
+    "en": "Last Lap",
+    "zh": "最后一圈"
+  },
+  "letter": {
+    "en": "At dawn the track belongs to the birds. Then someone starts a watch. This is the year we learned to run at someone else’s pace.",
+    "zh": "天刚亮，跑道上只有鸟。然后不知道谁按下了秒表。今年我们学会了照着另一个人的步子跑。"
+  },
+  "theme": "sprint",
+  "modules": [
+    "letter",
+    "numbers",
+    "album",
+    "archive",
+    "journey"
+  ],
+  "numbers": [
+    {
+      "id": "stat",
+      "value": 86,
+      "approved": true,
+      "source": "Fictional editorial record",
+      "caption": {
+        "en": "laps with the baton. We dropped it twice.",
+        "zh": "圈接力，掉过两次棒。"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "relay-1",
+      "approved": true,
+      "date": "2026-02-20",
+      "source": "Fictional journal 02-20",
+      "title": {
+        "en": "Before the bell",
+        "zh": "早铃之前"
+      },
+      "body": {
+        "en": "The first runner arrived at 6:08. By the time the sprinklers came on there were nine of us in lane four.",
+        "zh": "第一个人六点零八分到。草坪开始喷水时，第四道上已经挤了九个人。"
+      },
+      "image": "relay-0.webp",
+      "alt": {
+        "en": "A sprinter and two shadows on a vermilion track",
+        "zh": "橘红跑道上的短跑选手与两层影子"
+      },
+      "traits": [
+        "type-0"
+      ],
+      "common": false
+    },
+    {
+      "id": "relay-2",
+      "approved": true,
+      "date": "2026-02-27",
+      "source": "Fictional journal 02-27",
+      "title": {
+        "en": "Running backwards",
+        "zh": "反着跑一圈"
+      },
+      "body": {
+        "en": "We swapped directions to get the wind at our backs. It changed direction halfway round.",
+        "zh": "为了顺风，我们换了个方向。跑到一半，风也换了方向。"
+      },
+      "image": "relay-1.webp",
+      "alt": {
+        "en": "A runner heading left against a pink sky",
+        "zh": "粉色天空下向左奔跑的选手"
+      },
+      "traits": [
+        "type-1"
+      ],
+      "common": false
+    },
+    {
+      "id": "relay-3",
+      "approved": true,
+      "date": "2026-06-19",
+      "source": "Fictional journal 06-19",
+      "title": {
+        "en": "The last paper cup",
+        "zh": "最后一只纸杯"
+      },
+      "body": {
+        "en": "We marked every cup with a lane number. The last one went to the groundskeeper who let us stay late.",
+        "zh": "纸杯上写着各自的道次。最后一杯，给了让我们多练一会儿的场地师傅。"
+      },
+      "image": "relay-2.webp",
+      "alt": {
+        "en": "Running strides above lime lanes",
+        "zh": "青柠色跑道上迈开的步子"
+      },
+      "traits": [
+        "type-2"
+      ],
+      "common": false
+    },
+    {
+      "id": "relay-4",
+      "approved": true,
+      "date": "2026-10-16",
+      "source": "Fictional journal 10-16",
+      "title": {
+        "en": "A finish for two",
+        "zh": "两个人的终点"
+      },
+      "body": {
+        "en": "Our last runner waited at the bend. The two of them crossed together and neither stopped the watch.",
+        "zh": "最后一棒在弯道等了一会儿。两个人一起冲线，谁也没按停秒表。"
+      },
+      "image": "relay-3.webp",
+      "alt": {
+        "en": "Layered silhouettes on violet lanes",
+        "zh": "紫色跑道上交错的身影"
+      },
+      "traits": [
+        "type-1"
+      ],
+      "common": true
+    }
+  ],
+  "personality": {
+    "types": [
+      {
+        "id": "type-0",
+        "name": {
+          "en": "Pacesetter",
+          "zh": "领跑员"
+        },
+        "description": {
+          "en": "You know how to start without leaving anyone behind.",
+          "zh": "你知道怎样带着大家一起出发。"
+        }
+      },
+      {
+        "id": "type-1",
+        "name": {
+          "en": "Anchor",
+          "zh": "末棒选手"
+        },
+        "description": {
+          "en": "You always have one more bend in you.",
+          "zh": "最后一个弯道，你还有力气。"
+        }
+      },
+      {
+        "id": "type-2",
+        "name": {
+          "en": "Crew captain",
+          "zh": "场边队长"
+        },
+        "description": {
+          "en": "You remember who needs water on lap three.",
+          "zh": "你记得谁跑到第三圈就要喝水。"
+        }
+      }
+    ]
+  }
+}

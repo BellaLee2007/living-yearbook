@@ -30,3 +30,19 @@ class Themes(unittest.TestCase):
             self.assertEqual(raw,yearbook.load(root/"book.json"))
             with self.assertRaisesRegex(ValueError,"theme"):
                 yearbook.validate(root,dict(raw,theme="no-such-theme"))
+
+    def test_example_gallery(self):
+        import gallery
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "examples.zip"
+            gallery.package(dest)
+            with zipfile.ZipFile(dest) as z:
+                self.assertIsNone(z.testzip())
+                self.assertFalse(any(name.endswith("book.json") for name in z.namelist()))
+                home = z.read("index.html").decode()
+                for name in yearbook.EXAMPLES:
+                    link = name + "/index.html"
+                    self.assertIn(link, home)
+                    self.assertIn(link, z.namelist())
+                    self.assertNotIn('"source":', z.read(link).decode())

@@ -22,6 +22,21 @@ The starter's signature choices are editorial serif type, illustrations, a fold-
 
 ## Starter controls · v0.3
 
-Build two contrasting examples with build BOOK --theme scrapbook --out paper and build BOOK --theme cinematic --out film. Compare them using identical content. Set theme in book.json to keep the choice. Available presets include editorial, scrapbook, cinematic, wrapped, storybook, museum, minimal and experimental. These are starting points sharing a common accessible DOM. Inspect a real portrait before deciding on the hero crop.
+Build two contrasting examples with build BOOK --theme scrapbook --out paper and build BOOK --theme cinematic --out film. Compare them using identical content. Set theme in book.json to keep the choice. Available presets include editorial, scrapbook, cinematic, wrapped, storybook, museum, minimal, experimental, cyanotype, sleeve and sprint. These are starting points sharing a common accessible DOM. Inspect a real portrait before deciding on the hero crop.
 
-Set modules to an array containing any of letter, numbers, album, archive and journey. The order is fixed by the template. The cover and timeline are always present. Only months with entries appear. The archive searches both languages. All approved event text and images remain public regardless of module visibility. Remove publication approval to exclude an event.
+Set modules to an array containing any of letter, numbers, album, archive, journey and optionally wall with its server. The order is fixed by the template. The cover and timeline are always present. Only months with entries appear. The archive searches both languages. All approved event text and images remain public regardless of module visibility. Remove publication approval to exclude an event.
+
+## Four runnable examples
+
+Run python scripts/yearbook.py init BOOK --example NAME from the skill folder. Use a fresh BOOK path. All names below are fictional fixtures. Never mix their data into a public edition.
+
+| NAME | Opening | Try |
+|---|---|---|
+| lantern | An arched window and a field journal | Search for 指南针 in English and compare the two ferry stories. |
+| herbarium | A cyanotype herbarium | Change the print, open the letter and save a fern. |
+| relay | A screen-printed track poster | Pass the baton, then mark a favorite. |
+| radio | A vinyl sleeve | Change the record and find a night host through Two knocks. |
+
+Each is editable. For cyanotype, sprint and sleeve the first approved event needs an image and at least two illustrated events enable a cover control. Choose a neutral theme or customize the cover labels for unrelated subjects. Use bilingual copy of comparable visual weight, test all controls without motion and review both poster sizes over HTTP. For a new release use the maintained [workflow](maintenance.md).
+
+Build the whole fictional bookshelf with python scripts/gallery.py --out books or use --out books.zip. For illustrated exports serve only the generated folder over loopback HTTP.

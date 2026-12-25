@@ -37,6 +37,13 @@ def inspect(page, base, folder, width, height, locale, sample):
     page.locator("#lang").click()
     check(page.locator("html").get_attribute("lang")!=locale,"language switch failed")
     page.locator("#lang").click()
+    if page.locator("#turn").is_visible():
+        before = page.locator("#hero img").get_attribute("src")
+        page.locator("#turn").click()
+        photo = page.locator("#hero img")
+        check(photo.get_attribute("src") != before, "cover did not change")
+        photo.evaluate("el=>el.decode()")
+        page.screenshot(path=folder/(label+"-alternate.png"), animations="disabled")
     months = page.locator("#months button")
     count = months.count()
     check(count>0, "no populated month")
@@ -57,6 +64,10 @@ def inspect(page, base, folder, width, height, locale, sample):
         page.keyboard.press("Escape")
         page.reload()
         page.locator("#kept button").first.wait_for()
+        if sample:
+            check(page.locator("#identity h3").count()==1, "missing match")
+        page.locator("#mine").scroll_into_view_if_needed()
+        page.screenshot(path=folder/(label+"-recap.png"), animations="disabled")
         for ratio, expected in [("3:4",1440),("9:16",1920)]:
             page.locator("#ratio").select_option(label=ratio)
             page.locator("#poster").click()

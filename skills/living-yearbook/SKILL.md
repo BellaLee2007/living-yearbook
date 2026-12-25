@@ -1,6 +1,6 @@
 ---
 name: living-yearbook
-description: Create, design, curate or incrementally update interactive digital yearbooks from event notes, photos, articles and school or community archives. Use for bilingual annual storytelling websites, personalized memory journeys, yearbook data review and release preparation.
+description: Create, design, curate or incrementally update interactive digital yearbooks from event notes, photos, articles and school or community archives. Use for bilingual annual storytelling websites, personalized memory journeys, Excel or CSV event reconciliation, moderated guestbooks, annual rollovers and release comparisons.
 ---
 
 # Living Yearbook
@@ -34,10 +34,12 @@ Resolve these paths relative to this SKILL.md. Run from a writable project works
     python <skill>/scripts/yearbook.py check my-book
     python <skill>/scripts/yearbook.py build my-book --out preview
 
-Open preview/index.html. The sample is fictional. Start real work with init without --sample, then populate book.json and media/. Pass --kit PATH for an independent copy of assets/site when customizing code. Use the CLI's --help for details.
+Open preview/index.html. The sample is fictional. For a different complete starter replace --sample with --example herbarium, --example relay or --example radio. See [four examples](references/design.md#four-runnable-examples). Start real work with init without --sample, then populate book.json and media/. Pass --kit PATH for an independent copy of assets/site when customizing code. Use the CLI's --help for details.
 
 Check the actual rendered result, both languages, the shortest and longest month, one detail, persisted marks, reduced motion and keyboard operation. Test publication separately from the local preview. Report evidence, uncertainties and which version is live. Building a ZIP does not publish it.
 
 For opt-in matching, branded guides, art prompts or poster options, use [personality configuration](references/community.md#personality-configuration--v04). Simulate before release.
 
 For a release of the bundled starter use the [browser matrix](references/qa.md), then review screenshots manually. Keep evidence private for real projects.
+
+For snapshot, compare, restore, deploy or a fresh year use the [release manager](references/maintenance.md#snapshots-and-new-editions--v07). Dry-run deployment first. Use --publish only for an authorized and verified static destination. Keep existing server-backed projects on their own delivery path.

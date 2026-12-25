@@ -26,3 +26,10 @@ For each number provide id, approved, a nonnegative integer value, bilingual cap
 An update patch is an object containing events and/or numbers arrays. Each row **replaces the entire record by id** or creates it. Omitted IDs survive. A patch with {"events":[{"id":"spring","approved":false}]} replaces the record with a minimal draft. Preserve the rest of the row to keep private data. Back up before applying. The command previews changed IDs by default. A failing validation leaves book.json untouched. Use a newly built release to reflect edits.
 
 For custom design, copy assets/site to another directory and pass --kit that-directory. Its index.html must contain one /*BOOK*/ marker in the data script. Only index.html, app.js, style.css and referenced media ship. Extend the contract and tests together for additional modules or languages.
+
+## Optional fields
+
+- [Design](design.md) covers theme and modules. Omit modules for letter, numbers and journey. The timeline is always present. The letter must be filled even when disabled. A hidden chapter is not a privacy boundary for its events.
+- [Intake](intake.md) covers private team assignments, workbook import and numbers[].eventIds. Only link a figure to event IDs if it counts events.
+- [Personalization](community.md) covers personality.types, weights, commonWeight, events[].traits, events[].common, guide and image approvals. The exported client includes scoring rules. Keep personal data out of them. The wall needs a separate server.
+- [Maintenance](maintenance.md) covers snapshots, dry runs and yearly rollover. Template extensions must keep the JSON data script, persona.js and the optional wall.js. The latter two are folded into app.js.

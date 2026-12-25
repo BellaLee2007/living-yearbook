@@ -1,8 +1,8 @@
 # Personal memories and shared contributions
 
-The bundled site stores attendance and saved stories under a per-book, per-year key in the current browser. It also works in memory if storage is denied. Clearing browser data or moving domains can lose the marks. The default build has no accounts or analytics. A separate server can host a shared, moderated guestbook.
+The bundled site stores attendance, likes, saved stories and a single favorite under a per-book, per-year key in the current browser. It also works in memory if storage is denied. Clearing browser data or moving domains can lose the marks. The default build has no accounts or analytics. A separate server can host a shared, moderated guestbook.
 
-## Optional extensions
+## Design choices
 
 - Generate a recap from explicit marks. Deduplicate multiple articles about the same event before weighting. Count active months from actual activity. Let a reader opt into choosing a favorite. Avoid inferring identity from a visit.
 - For playful personas, expose weights in project configuration. Downweight ubiquitous events, cap repeated likes, handle ties and sparse histories, and explain the match with selected evidence. Test two people who attended the same festival but saved very different smaller events. A playful label is not a psychological assessment.
@@ -21,7 +21,7 @@ See the sample book for a working definition. Define 2–48 types with unique id
 
 Use python scripts/yearbook.py art-kit BOOK --out art to make a prompt manifest and offline contact sheet for ten guide poses and all types. Provide your authorized reference to your image tool, place the named images next to preview.html and refresh. For use on the site, copy reviewed images into media. On a type set image plus artApproved true. For the header set guide with image, bilingual alt and approved true. The starter displays one guide pose. Other actions are for customized scenes. Type names and descriptions are public. No private identities belong in this file.
 
-Posters use the reader's favorite first, then the remaining selection in date order. 3:4 and 9:16 are available. Use HTTP to include photos. A file URL produces a text-only poster to avoid browser canvas restrictions.
+Posters use the reader's favorite first, then the remaining selection in date order. 3:4 and 9:16 are available. Very long titles are shortened on the poster only. Use HTTP to include photos. A file URL produces a text-only poster to avoid browser canvas restrictions.
 
 ## Optional moderated notes · v0.6
 

@@ -16,6 +16,11 @@ function mountWall() {
   const author = element('input'), body = element('textarea'), consent = element('input')
   author.placeholder = lang('昵称（选填）','Nickname (optional)')
   author.setAttribute('aria-label',author.placeholder)
+  author.name = 'nickname'
+  author.autocomplete = 'off'
+  body.name = 'message'
+  body.autocomplete = 'off'
+  consent.name = 'consent'
   author.maxLength = 32
   body.required = true
   body.maxLength = 600

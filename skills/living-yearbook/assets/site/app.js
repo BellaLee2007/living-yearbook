@@ -5,15 +5,15 @@ document.documentElement.dataset.theme = book.theme
 const enabled = name => book.modules.includes(name)
 const key = 'living-yearbook/' + book.id + '/' + book.year
 const words = {
-  en: {log:'Through the year', mine:'My journey', open:'Explore the year ↓', letter:'A letter for you',
+  en: {skip:'Skip to content',log:'Through the year', mine:'My journey', open:'Explore the year ↓', letter:'A letter for you',
     favorite:'My favorite', liked:'Like', tie:'A close call. Pick a favorite to break the tie.', reason:'Inspired by ', prints:'Contact sheet', album:'In pictures', archive:'Archive', search:'Search stories in both languages',
     more:'Show more', none:'No matches. Try another word.', private:'On this device', poster:'My poster', download:'Download PNG', hint:'You can also press and hold the image to save it.', erase:'Clear marks', confirm:'Clear your marks for this book?',
     back:'Back to the cover ↑', there:'I was there', saved:'Save', next:'Next month →', prev:'← Previous month',
     right:'More →', left:'← Back', close:'Close', empty:'Open a story and save a moment to begin.',
     blocked:'Storage is unavailable. Marks last until this page closes.', edition:'Field notes', timeline:'Stories'},
-  zh: {log:'时光长廊', mine:'我的旅程', open:'翻开年鉴 ↓', letter:'给你的一封信',
+  zh: {skip:'跳到正文',log:'时光长廊', mine:'我的旅程', open:'翻开年鉴 ↓', letter:'给你的一封信',
     favorite:'年度挚爱', liked:'喜欢', tie:'两种倾向很接近，试着选一篇年度挚爱吧。', reason:'来自你的选择 · ', prints:'影像手记', album:'主题相册', archive:'档案馆', search:'搜索中英文标题或正文',
-    more:'查看更多', none:'没找到这段回忆，试试其他关键词。', private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场和收藏记录？',
+    more:'查看更多', none:'没找到这段回忆，试试其他关键词。', private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场、收藏、喜欢和年度挚爱？',
     back:'回到封面 ↑', there:'我在场', saved:'收藏', next:'下月 →', prev:'← 上月',
     right:'继续 →', left:'← 往前', close:'关闭', empty:'翻开一篇故事，收藏一个瞬间，开始你的旅程。',
     blocked:'当前无法使用本地存储，标记仅在本次打开期间有效。', edition:'年度手记', timeline:'故事'}
@@ -52,6 +52,8 @@ function picture(event) {
     return fallback
   }
   const img = element('img')
+  img.width = event.width
+  img.height = event.height
   img.src = event.image
   img.alt = text(event.alt)
   return img
@@ -156,7 +158,17 @@ function journey() {
     ? '在场 '+attended+' 次 · 收藏 '+saved+' 篇 · 走过 '+count+' 个月'
     : attended+' attended · '+saved+' saved · '+count+' '+(count===1?'month':'months')
   $('notice').textContent = blocked ? word('blocked') : ''
-  $('kept').replaceChildren(...kept.map(e => button(text(e.title), () => detail(e))))
+  $('kept').replaceChildren(...kept.map(e => {
+    const control = button('', () => detail(e))
+    if (e.image) {
+      const thumb = picture(e)
+      thumb.loading = 'lazy'
+      thumb.alt = ''
+      control.append(thumb)
+    }
+    control.append(element('span', text(e.title)))
+    return control
+  }))
   const identity = $('identity')
   identity.replaceChildren()
   const match = matchPersona(book,marks)
@@ -164,6 +176,8 @@ function journey() {
   else if (match) {
     if (match.type.image) {
       const img = element('img')
+      img.width = match.type.width
+      img.height = match.type.height
       img.src = match.type.image
       img.alt = text(match.type.name)
       identity.append(img)
@@ -190,25 +204,40 @@ $('poster').onclick = async () => {
   canvas.width = 1080
   canvas.height = $('ratio').value==='9:16' ? 1920 : 1440
   const ctx = canvas.getContext('2d')
-  ctx.fillStyle = '#282138'
+  const palette = {sprint:['#231b40','#ffed84'],cyanotype:['#082e78','#aedee2'],sleeve:['#291137','#d4bdff']}
+  const [ink, accent] = palette[book.theme] || ['#282138','#ffc691']
+  ctx.fillStyle = ink
   ctx.fillRect(0,0,1080,canvas.height)
   function line(value,y,size,color='#fff4de') {
     ctx.font = size+'px Georgia, serif'
     ctx.fillStyle = color
-    ctx.fillText(value,80,y,920)
+    while (size > 32 && ctx.measureText(value).width > 920) ctx.font = (--size)+'px Georgia, serif'
+    if (ctx.measureText(value).width > 920) {
+      const chars = Array.from(value).slice(0,120)
+      while (chars.length && ctx.measureText(chars.join('')+'…').width > 920) chars.pop()
+      value = chars.join('')+'…'
+    }
+    ctx.fillText(value,80,y)
   }
   line(text(book.title),150,75)
-  line(book.year+'  /  '+(match?.type ? text(match.type.name) : word('mine')),245,54,'#ffc691')
-  const height = canvas.height - 560 - chosen.length*113
+  line(book.year+'  /  '+(match?.type ? text(match.type.name) : word('mine')),245,54,accent)
+  const spacing = Math.min(113,Math.floor((canvas.height - 810)/chosen.length))
+  const height = canvas.height - 560 - chosen.length*spacing
+  const offset = cover.naturalWidth ? height : Math.floor(height/2)
   if (cover?.naturalWidth && height > 120) {
     const crop = Math.min(cover.naturalHeight,cover.naturalWidth*height/920)
     const width = crop*920/height
-    ctx.drawImage(cover,(cover.naturalWidth-width)*.72,(cover.naturalHeight-crop)/2,
+    if (match?.type?.image || ['sleeve','sprint'].includes(book.theme)) {
+      const side = Math.min(height,920)
+      const scale = side / Math.max(cover.naturalWidth,cover.naturalHeight)
+      const w = cover.naturalWidth * scale, h = cover.naturalHeight * scale
+      ctx.drawImage(cover,540-w/2,315+(height-h)/2,w,h)
+    } else ctx.drawImage(cover,(cover.naturalWidth-width)*.5,(cover.naturalHeight-crop)/2,
       width,crop,80,315,920,height)
   }
   chosen.forEach((e,i) => {
-    line(e.date.slice(5),380+height+i*113,31,'#ffc691')
-    line(text(e.title),435+height+i*113,48)
+    line(e.date.slice(5),370+offset+i*spacing,28,accent)
+    line(text(e.title),418+offset+i*spacing,spacing < 105 ? 40 : 46)
   })
   line($('recap').textContent,canvas.height-90,39)
   const link = element('a',word('download'))
@@ -263,7 +292,8 @@ function render() {
   document.querySelectorAll('[data-key]').forEach(n => n.textContent = word(n.dataset.key))
   $('home').textContent = '✦ '+book.year
   $('lang').textContent = locale==='en'?'中文':'EN'
-  $('edition').textContent = word('edition')+'   /   '+book.year
+  const edition = {sleeve:['唱片手记','Liner notes'],cyanotype:['蓝晒手记','Cyanotypes'],sprint:['赛季回顾','Season recap']}
+  $('edition').textContent = edition[book.theme]?.[locale==='zh'?0:1] || word('edition')
   document.querySelector('h1').textContent = text(book.title)
   document.querySelector('details').hidden = !enabled('letter')
   $('letter').textContent = book.letter ? text(book.letter) : ''
@@ -275,7 +305,26 @@ function render() {
   }
   extras()
   if (enabled("wall")) mountWall()
-  $('hero').replaceChildren(picture(book.events[0]))
+  const hero = picture(book.events[0])
+  if (hero.tagName === 'IMG') hero.fetchPriority = 'high'
+  $('hero').replaceChildren(hero)
+  const collection = book.events.filter(e => e.image)
+  const turn = $('turn')
+  const actions = {sleeve:['换一张唱片','Change record'],cyanotype:['翻看下一张','Next print'],sprint:['下一棒','Pass the baton']}
+  const caption = actions[book.theme]
+  turn.hidden = !caption || collection.length < 2 || !book.events[0].image
+  if (!turn.hidden) {
+    let index = 0
+    const label = () => turn.textContent = caption[locale==='zh'?0:1]+'   '+(index+1)+' / '+collection.length
+    label()
+    turn.onclick = () => {
+      index = (index+1) % collection.length
+      const photo = picture(collection[index])
+      photo.className = 'new-print'
+      $('hero').replaceChildren(photo)
+      label()
+    }
+  }
   $('close').setAttribute('aria-label',word('close'))
   $('numbers').replaceChildren(...book.numbers.map(item => {
     const block = element('div')

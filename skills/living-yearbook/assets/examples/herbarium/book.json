@@ -1,0 +1,163 @@
+{
+  "id": "herbarium-club",
+  "year": 2026,
+  "title": {
+    "en": "Sun Prints",
+    "zh": "日光标本"
+  },
+  "letter": {
+    "en": "We pressed the first fern between the pages of an old dictionary. It left a rust stain under “light”. Which of these four prints would you keep?",
+    "zh": "第一片蕨叶夹在一本旧字典里。到了秋天再翻开，「光」字下面多了一块锈色的印子。这里有四张晒印，挑一张留给自己吧。"
+  },
+  "theme": "cyanotype",
+  "modules": [
+    "letter",
+    "numbers",
+    "album",
+    "archive",
+    "journey"
+  ],
+  "numbers": [
+    {
+      "id": "stat",
+      "value": 43,
+      "approved": true,
+      "source": "Fictional editorial record",
+      "caption": {
+        "en": "sheets hung to dry on the line outside the greenhouse.",
+        "zh": "张蓝晒作品，在温室门口晾了一下午。"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "herbarium-1",
+      "approved": true,
+      "date": "2026-04-03",
+      "source": "Fictional journal 04-03",
+      "title": {
+        "en": "A fern before noon",
+        "zh": "正午前的蕨叶"
+      },
+      "body": {
+        "en": "At 11:40 the sky cleared. We held down the glass with our elbows until the clouds came back.",
+        "zh": "十一点四十分，云散了。大家用手肘压住玻璃板，一直等到下一朵云飘过来。"
+      },
+      "image": "herbarium-0.webp",
+      "alt": {
+        "en": "A white fern on a cobalt cyanotype",
+        "zh": "钴蓝色晒印上的白色蕨叶"
+      },
+      "traits": [
+        "type-0"
+      ],
+      "common": false
+    },
+    {
+      "id": "herbarium-2",
+      "approved": true,
+      "date": "2026-04-19",
+      "source": "Fictional journal 04-19",
+      "title": {
+        "en": "On the river path",
+        "zh": "沿着河堤走"
+      },
+      "body": {
+        "en": "The smallest leaf came home in a ticket stub. Look closely and you can see the fold.",
+        "zh": "最小的叶子夹在一张车票里带回来。仔细看，叶尖还有一道折痕。"
+      },
+      "image": "herbarium-1.webp",
+      "alt": {
+        "en": "Riverbank leaves in green",
+        "zh": "绿色底片上的河岸植物"
+      },
+      "traits": [
+        "type-1"
+      ],
+      "common": false
+    },
+    {
+      "id": "herbarium-3",
+      "approved": true,
+      "date": "2026-07-08",
+      "source": "Fictional journal 07-08",
+      "title": {
+        "en": "The purple tray",
+        "zh": "紫色浅盘"
+      },
+      "body": {
+        "en": "We rinsed this sheet in yesterday’s tea. By the end of lunch it had turned violet.",
+        "zh": "这张纸在隔夜茶里漂洗过。午饭吃完，它变成了紫色。"
+      },
+      "image": "herbarium-2.webp",
+      "alt": {
+        "en": "Purple flower and fern print",
+        "zh": "紫色的花与蕨叶印迹"
+      },
+      "traits": [
+        "type-0"
+      ],
+      "common": false
+    },
+    {
+      "id": "herbarium-4",
+      "approved": true,
+      "date": "2026-11-12",
+      "source": "Fictional journal 11-12",
+      "title": {
+        "en": "A window of our own",
+        "zh": "温室的窗"
+      },
+      "body": {
+        "en": "Each of us taped a print to the glass. From the courtyard it looked as if the plants had grown a second storey.",
+        "zh": "一人一张贴上玻璃。从院子里往回看，温室的草木像是又长了一层。"
+      },
+      "image": "herbarium-3.webp",
+      "alt": {
+        "en": "Pale flowers on a blue panel",
+        "zh": "蓝色底片上的浅色花朵"
+      },
+      "traits": [
+        "type-2"
+      ],
+      "common": true
+    }
+  ],
+  "personality": {
+    "types": [
+      {
+        "id": "type-0",
+        "name": {
+          "en": "Light collector",
+          "zh": "采光人"
+        },
+        "description": {
+          "en": "You wait for the exact shade of blue.",
+          "zh": "你会一直等到纸上显出想要的那种蓝。"
+        }
+      },
+      {
+        "id": "type-1",
+        "name": {
+          "en": "Field botanist",
+          "zh": "寻叶人"
+        },
+        "description": {
+          "en": "You know which path to take after the rain.",
+          "zh": "你记得下雨之后该走哪条小路。"
+        }
+      },
+      {
+        "id": "type-2",
+        "name": {
+          "en": "Print keeper",
+          "zh": "守印人"
+        },
+        "description": {
+          "en": "You leave a date on the back of every sheet.",
+          "zh": "每一张晒印背后都有你写下的日期。"
+        }
+      }
+    ]
+  }
+}
