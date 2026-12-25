@@ -147,6 +147,12 @@ def validate(root, raw, dest=None):
                 f"{key} missing evidence")
         value = item.get("value")
         require(type(value) is int and 0 <= value < 2**53, f"{key} invalid value")
+        if "eventIds" in item:
+            ids = item["eventIds"]
+            require(isinstance(ids,list) and all(isinstance(i,str) for i in ids)
+                    and len(set(ids)) == len(ids) == value
+                    and set(ids) <= {e["id"] for e in public},
+                    f"{key} event count or references need review")
         numbers.append({"value": value, "caption": bilingual(item.get("caption"), key)})
     book["numbers"] = numbers
     inspect_images(root, public, dest)

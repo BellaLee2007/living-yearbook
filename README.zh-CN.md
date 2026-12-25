@@ -8,6 +8,8 @@
 
 作者 **Li Mohan**。这个项目源自清华大学紫荆书院 2026 数字年鉴的制作经历。仓库包含一套给 AI Agent 使用的工作指南、一组本地数据处理工具和一份可以直接运行的中英双语网站。
 
+**v0.2** · [导入 Excel、CSV，合并推文并核对活动](skills/living-yearbook/references/intake.md)。
+
 ## 安装 Skill
 
 准备好 Node.js 和支持 Agent Skills 的客户端，例如 Codex。在终端运行

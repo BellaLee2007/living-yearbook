@@ -6,6 +6,8 @@
 
 **Turn a year of articles, photographs and field notes into a book people can explore together.** Living Yearbook is an Agent Skill with a working bilingual website starter. Created by **Li Mohan** while building the 2026 digital yearbook for Zijing College, Tsinghua University.
 
+**v0.2** · [Review and reconcile spreadsheets](skills/living-yearbook/references/intake.md).
+
 ## Install the skill
 
 With Node.js and a compatible agent such as Codex, run
