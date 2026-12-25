@@ -1,0 +1,226 @@
+'use strict'
+const $ = id => document.getElementById(id)
+const book = JSON.parse($('data').textContent)
+const key = 'living-yearbook/' + book.id + '/' + book.year
+const words = {
+  en: {log:'Through the year', mine:'My journey', open:'Explore the year ↓', letter:'A letter for you',
+    private:'On this device', poster:'My poster', download:'Download PNG', hint:'You can also press and hold the image to save it.', erase:'Clear marks', confirm:'Clear your marks for this book?',
+    back:'Back to the cover ↑', there:'I was there', saved:'Save', next:'Next month →', prev:'← Previous month',
+    right:'More →', left:'← Back', close:'Close', empty:'Open a story and save a moment to begin.',
+    blocked:'Storage is unavailable. Marks last until this page closes.', edition:'Field notes', timeline:'Stories'},
+  zh: {log:'时光长廊', mine:'我的旅程', open:'翻开年鉴 ↓', letter:'给你的一封信',
+    private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场和收藏记录？',
+    back:'回到封面 ↑', there:'我在场', saved:'收藏', next:'下月 →', prev:'← 上月',
+    right:'继续 →', left:'← 往前', close:'关闭', empty:'翻开一篇故事，收藏一个瞬间，开始你的旅程。',
+    blocked:'当前无法使用本地存储，标记仅在本次打开期间有效。', edition:'年度手记', timeline:'故事'}
+}
+let locale = navigator.language.startsWith('zh') ? 'zh' : 'en'
+let marks = Object.create(null), blocked = false
+try {
+  const previous = JSON.parse(localStorage.getItem(key) || '{}')
+  for (const event of book.events) {
+    const flags = previous?.[event.id]
+    if (flags && typeof flags === 'object') marks[event.id] = {there:flags.there===true, saved:flags.saved===true}
+  }
+} catch { blocked = true }
+const text = obj => obj[locale]
+const word = id => words[locale][id]
+const months = [...new Set(book.events.map(e => e.date.slice(5,7)))]
+let current = 0
+const rail = $('rail')
+const dialog = document.querySelector('dialog')
+const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+function element(tag, value = '') {
+  const node = document.createElement(tag)
+  node.textContent = value
+  return node
+}
+function button(label, action, pressed) {
+  const node = element('button', label)
+  node.onclick = action
+  if (pressed !== undefined) node.setAttribute('aria-pressed', String(pressed))
+  return node
+}
+function picture(event) {
+  if (!event.image) {
+    const fallback = element('div', event.date.slice(5).replace('-', ' · '))
+    fallback.className = 'type'
+    return fallback
+  }
+  const img = element('img')
+  img.src = event.image
+  img.alt = text(event.alt)
+  return img
+}
+function save() {
+  try { localStorage.setItem(key, JSON.stringify(marks)) } catch { blocked = true }
+  journey()
+}
+function detail(event) {
+  const copy = element('div')
+  const title = element('h2', text(event.title))
+  title.id = 'story'
+  copy.append(element('small', event.date), title, element('p', text(event.body)))
+  for (const flag of ['there','saved']) {
+    const control = button(word(flag), () => {
+      const state = marks[event.id] ??= {}
+      state[flag] = !state[flag]
+      control.setAttribute('aria-pressed', String(state[flag]))
+      save()
+    }, !!marks[event.id]?.[flag])
+    copy.append(control)
+  }
+  dialog.querySelector('article').replaceChildren(picture(event), copy)
+  dialog.showModal()
+  dialog.scrollTop = 0
+}
+function monthLabel(index) {
+  const m = +months[index]
+  return locale === 'zh' ? m + '月' : new Date(2000,m-1,1).toLocaleString('en',{month:'short'})
+}
+function showMonth(index) {
+  if (index < 0 || index >= months.length) return
+  current = index
+  Array.from($('months').children).forEach((b,i) => b.setAttribute('aria-pressed', String(i===index)))
+  const active = $('months').children[index]
+  $('months').scrollLeft = active.offsetLeft - $('months').offsetLeft - 24
+  rail.replaceChildren()
+  for (const event of book.events.filter(e => e.date.slice(5,7) === months[index])) {
+    const card = button('', () => detail(event))
+    card.className = 'card'
+    card.append(picture(event), element('small', event.date.slice(5).replace('-', ' / ')),
+      document.createTextNode(text(event.title)))
+    rail.append(card)
+  }
+  rail.scrollLeft = 0
+  $('chapter').textContent = book.year + '  /  ' + monthLabel(current)
+  arrows()
+}
+const atEnd = () => rail.scrollWidth - rail.scrollLeft - rail.clientWidth <= 3
+function arrows() {
+  $('back').disabled = current === 0 && rail.scrollLeft <= 3
+  $('forward').disabled = current === months.length-1 && atEnd()
+  $('forward').textContent = word(atEnd() && !$('forward').disabled ? 'next' : 'right')
+  $('back').textContent = word(rail.scrollLeft <= 3 && current ? 'prev' : 'left')
+}
+function step(direction) {
+  if (direction > 0 ? atEnd() : rail.scrollLeft <= 3) showMonth(current+direction)
+  else rail.scrollBy({left: direction * rail.firstElementChild.offsetWidth, behavior:motion()})
+}
+$('back').onclick = () => step(-1)
+$('forward').onclick = () => step(1)
+rail.addEventListener('scroll',arrows,{passive:true})
+window.addEventListener('resize',arrows)
+let touch
+rail.addEventListener('touchstart',e => {
+  touch = atEnd() && e.touches.length===1 ? e.touches[0] : null
+},{passive:true})
+rail.addEventListener('touchcancel',() => { touch = null })
+rail.addEventListener('touchend',e => {
+  if (!touch) return
+  const p = e.changedTouches[0]
+  const dx = touch.clientX-p.clientX
+  if (dx > 54 && dx > 1.6*Math.abs(touch.clientY-p.clientY) && atEnd()) showMonth(current+1)
+  touch = null
+},{passive:true})
+let lastWheel = -Infinity, extra = 0, armed = false
+rail.addEventListener('wheel',e => {
+  if (e.ctrlKey || Math.abs(e.deltaX) <= Math.abs(e.deltaY)*1.5) return
+  const now = performance.now()
+  if (now-lastWheel > 180) { armed = atEnd(); extra = 0 }
+  lastWheel = now
+  if (e.deltaX < 0 || !atEnd()) { armed = false; return }
+  if (e.cancelable) e.preventDefault()
+  if (armed && (extra += e.deltaX*(e.deltaMode ? 16 : 1)) >= 64) {
+    armed = false
+    showMonth(current+1)
+  }
+},{passive:false})
+function selection() {
+  return book.events.filter(e => marks[e.id]?.there || marks[e.id]?.saved)
+}
+function journey() {
+  const kept = selection()
+  const attended = kept.filter(e => marks[e.id].there).length
+  const saved = kept.filter(e => marks[e.id].saved).length
+  const count = new Set(kept.map(e => e.date.slice(0,7))).size
+  $('recap').textContent = !kept.length ? word('empty') : locale==='zh'
+    ? '在场 '+attended+' 次 · 收藏 '+saved+' 篇 · 走过 '+count+' 个月'
+    : attended+' attended · '+saved+' saved · '+count+' '+(count===1?'month':'months')
+  $('notice').textContent = blocked ? word('blocked') : ''
+  $('kept').replaceChildren(...kept.map(e => button(text(e.title), () => detail(e))))
+  $('poster').hidden = $('erase').hidden = !kept.length
+}
+$('erase').onclick = () => {
+  if (confirm(word('confirm'))) { marks = Object.create(null); save() }
+}
+$('poster').onclick = () => {
+  const canvas = element('canvas')
+  canvas.width = 1080
+  canvas.height = 1440
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#282138'
+  ctx.fillRect(0,0,1080,1440)
+  function line(value,y,size,color='#fff4de') {
+    ctx.font = size+'px Georgia, serif'
+    ctx.fillStyle = color
+    ctx.fillText(value,80,y,920)
+  }
+  line(text(book.title),150,75)
+  line(book.year+'  /  '+word('mine'),245,54,'#ffc691')
+  const chosen = selection().slice(0,7)
+  const cover = $('hero').querySelector('img')
+  const height = 880 - chosen.length*113
+  if (cover?.naturalWidth && height > 120) {
+    const crop = Math.min(cover.naturalHeight,cover.naturalWidth*height/920)
+    const width = crop*920/height
+    ctx.drawImage(cover,(cover.naturalWidth-width)*.72,(cover.naturalHeight-crop)/2,
+      width,crop,80,315,920,height)
+  }
+  chosen.forEach((e,i) => {
+    line(e.date.slice(5),380+height+i*113,31,'#ffc691')
+    line(text(e.title),435+height+i*113,48)
+  })
+  line($('recap').textContent,1350,39)
+  const link = element('a',word('download'))
+  link.className = 'action'
+  link.download = book.id+'-'+book.year+'.png'
+  const preview = element('img')
+  preview.className = 'poster'
+  preview.alt = text(book.title)+' · '+$('recap').textContent
+  preview.src = link.href = canvas.toDataURL()
+  const copy = element('div')
+  const title = element('h2', word('poster'))
+  title.id = 'story'
+  copy.append(title,link,element('p',word('hint')))
+  dialog.querySelector('article').replaceChildren(preview, copy)
+  dialog.showModal()
+  dialog.scrollTop = 0
+}
+function render() {
+  document.documentElement.lang = locale
+  document.title = text(book.title)+' · '+book.year
+  document.querySelectorAll('[data-key]').forEach(n => n.textContent = word(n.dataset.key))
+  $('home').textContent = '✦ '+book.year
+  $('lang').textContent = locale==='en'?'中文':'EN'
+  $('edition').textContent = word('edition')+'   /   '+book.year
+  document.querySelector('h1').textContent = text(book.title)
+  $('letter').textContent = text(book.letter)
+  $('hero').replaceChildren(picture(book.events[0]))
+  $('close').setAttribute('aria-label',word('close'))
+  $('numbers').replaceChildren(...book.numbers.map(item => {
+    const block = element('div')
+    block.className = 'stat'
+    const number = element('strong', item.value)
+    number.style.fontSize = Math.min(1, 2.25/String(item.value).length)+'em'
+    block.style.fontSize = 'min(32vw, 480px)'
+    block.append(number,element('p',text(item.caption)))
+    return block
+  }))
+  $('months').replaceChildren(...months.map((m,i) => button(monthLabel(i),() => showMonth(i))))
+  rail.setAttribute('aria-label',word('timeline'))
+  showMonth(current)
+  journey()
+}
+$('lang').onclick = () => { locale = locale==='en'?'zh':'en'; render() }
+render()

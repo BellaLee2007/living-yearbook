@@ -1,0 +1,140 @@
+{
+  "id": "lantern-club",
+  "year": 2026,
+  "title": {
+    "en": "The Lantern Club",
+    "zh": "提灯观星社"
+  },
+  "letter": {
+    "en": "Someone left a red torch in the dome in March. By December, everyone had borrowed it. Here are six nights from the logbook. Which ones would you keep?",
+    "zh": "三月，有人在穹顶下落了一支红光手电。到了十二月，每个人都借过它。我们从观测日志里挑出了六个夜晚，你想留下哪几个？"
+  },
+  "numbers": [
+    {
+      "id": "crossings",
+      "value": 18,
+      "approved": true,
+      "source": "Fictional ferry log · crossings in both directions",
+      "caption": {
+        "en": "ferry crossings, always with the telescope in the middle seat.",
+        "zh": "趟渡船，望远镜每次都坐中间。"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "night-03-08",
+      "date": "2026-03-08",
+      "title": {
+        "en": "First light",
+        "zh": "穹顶初开"
+      },
+      "body": {
+        "en": "The dome stuck halfway open. We pointed the telescope through the gap and found Jupiter before the caretaker found the key.",
+        "zh": "穹顶开到一半就卡住了。管理员还没找到钥匙，我们已经从缝里看到了木星。"
+      },
+      "alt": {
+        "en": "A hilltop observatory at sunset",
+        "zh": "夕阳下的山顶天文台"
+      },
+      "image": "print-0.webp",
+      "approved": true,
+      "source": "Fictional field journal 03-08"
+    },
+    {
+      "id": "night-03-20",
+      "date": "2026-03-20",
+      "title": {
+        "en": "The last ferry",
+        "zh": "最后一班渡船"
+      },
+      "body": {
+        "en": "On the first trip across the bay the tripod took up a whole bench. This time we brought folding stools.",
+        "zh": "头一回过海湾，三脚架占了一整排座位。这回大家都带了小马扎。"
+      },
+      "alt": {
+        "en": "Two sails under an apricot sky",
+        "zh": "杏色天空下的两艘帆船"
+      },
+      "image": "print-1.webp",
+      "approved": true,
+      "source": "Fictional field journal 03-20"
+    },
+    {
+      "id": "night-06-17",
+      "date": "2026-06-17",
+      "title": {
+        "en": "A borrowed compass",
+        "zh": "借来的指南针"
+      },
+      "body": {
+        "en": "The compass kept pointing to the lunch tin. We moved it to the bow and tried the bearing again.",
+        "zh": "指针一直指向装午餐的铁盒。我们把指南针挪到船头，重新测了一次方向。"
+      },
+      "alt": {
+        "en": "Green hills beside the bay",
+        "zh": "海湾边的青山"
+      },
+      "image": "print-2.webp",
+      "approved": true,
+      "source": "Fictional field journal 06-17"
+    },
+    {
+      "id": "night-08-12",
+      "date": "2026-08-12",
+      "title": {
+        "en": "Meteor watch",
+        "zh": "数流星的人"
+      },
+      "body": {
+        "en": "We lay on the steps facing north. Whenever someone shouted “there”, every pencil stopped moving.",
+        "zh": "大家面朝北躺在台阶上。每当有人喊一声“那儿”，所有记数的铅笔就都停了下来。"
+      },
+      "alt": {
+        "en": "A starry sky above the dome",
+        "zh": "天文台穹顶上方的星空"
+      },
+      "image": "print-3.webp",
+      "approved": true,
+      "source": "Fictional field journal 08-12"
+    },
+    {
+      "id": "night-08-13",
+      "date": "2026-08-13",
+      "title": {
+        "en": "Blue hour",
+        "zh": "天亮之前"
+      },
+      "body": {
+        "en": "The return boat came early. We finished plotting the sky on the back of a folded ticket.",
+        "zh": "回程的船早到了。我们把没画完的星图补在一张对折的船票背面。"
+      },
+      "alt": {
+        "en": "Sailboats on a violet sea",
+        "zh": "紫色海面上的帆船"
+      },
+      "image": "print-4.webp",
+      "approved": true,
+      "source": "Fictional field journal 08-13"
+    },
+    {
+      "id": "night-12-18",
+      "date": "2026-12-18",
+      "title": {
+        "en": "Lights out",
+        "zh": "最后一盏灯"
+      },
+      "body": {
+        "en": "We left the torch on its hook, with a note for next year’s crew. The top step creaks. Bring tea.",
+        "zh": "我们把手电挂回原处，给明年的伙伴留了张纸条。最上面那级台阶会响，记得带热茶。"
+      },
+      "alt": {
+        "en": "The telescope silhouetted against a large winter sun",
+        "zh": "冬日暖阳里的望远镜剪影"
+      },
+      "image": "print-5.webp",
+      "approved": true,
+      "source": "Fictional field journal 12-18"
+    }
+  ]
+}

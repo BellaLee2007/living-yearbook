@@ -1,0 +1,4 @@
+interface:
+  display_name: "Living Yearbook"
+  short_description: "Build and update interactive digital yearbooks"
+  default_prompt: "Use $living-yearbook to turn my event notes and photos into a bilingual digital yearbook."

@@ -1,0 +1,21 @@
+# Design a walk through the year
+
+Start with one scene that could only belong to this community. A night observatory might open with a field notebook and a lamp. A choir might use a marked score and the sweep of a conductor's hand. Choose another motif when the evidence changes.
+
+## Storyboard
+
+Sketch the shared object, reader action and outgoing transition for each scene. For example, a letter opens onto a date, the date aligns to a filmstrip, and a saved frame becomes part of the closing poster. Keep a direct route for readers who skip motion. A welcome should include returning members as well as newcomers.
+
+Give a number a reason to matter. Put one verified quantity beside a vivid sentence and an optional breakdown. Contrast an energetic counting scene with a quiet stretch of reading. Vary scale, lighting and rhythm. Avoid a grid of equally weighted counters, disconnected slides and mechanical summaries of how many posts were collected.
+
+On a seasonal rail, distinguish vertical page scroll from horizontal browsing. A deliberate additional pull at the right boundary may advance one month. Land on the first card. Preserve the last month, guard inertia and provide a labelled button. Keep the reader's position when closing a story. Never require a hover, a precise drag or sound to read the content.
+
+## Voice and localization
+
+Prefer “At 6:10 the first ferry left with three sketchbooks on board” to vague praise when the source supports that detail. Keep official-account prose plain. Remove editor names, CMS jargon and export timestamps from the narrative unless they are meaningful credits. Use a reviewed bilingual glossary, preserve diacritics and check headline wraps. Use the original language plus a labelled summary when a full translation is unavailable.
+
+## Browser review
+
+Check 360–390 px, tablet and wide layouts. Look for heads clipped by masks, occluded navigation, broken image aspect ratios, a hidden last card, short chapters skipped by momentum and unexpected page jumps. Review with keyboard, focus indicators, zoom and reduced motion. Keep sound off until requested. If using WebGL, budget texture memory and provide a static alternative on constrained devices and embedded browsers.
+
+The starter's signature choices are editorial serif type, illustrations, a fold-out letter, full-width narrative numbers and a chronological rail. Change these in a project copy of the kit. No mascot, color or chapter count is mandatory.

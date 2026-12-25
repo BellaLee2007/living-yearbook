@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Yearbook</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="#cover" id="home"></a><nav><a href="#log" data-key="log"></a><a href="#mine" data-key="mine"></a><button id="lang"></button></nav></header>
+<main>
+<section id="cover">
+ <div><small id="edition"></small><h1></h1><a class="action" href="#log" data-key="open"></a>
+ <details><summary data-key="letter"></summary><p id="letter"></p></details></div>
+ <figure id="hero"></figure>
+</section>
+<div id="numbers"></div>
+<section id="log">
+ <small id="chapter"></small><h2 data-key="log"></h2>
+ <div id="months"></div>
+ <div id="rail" tabindex="0"></div>
+ <div id="controls"><button id="back"></button><button id="forward"></button></div>
+</section>
+<section id="mine">
+ <small data-key="private"></small><h2 data-key="mine"></h2>
+ <p id="recap" aria-live="polite"></p><div id="kept"></div>
+ <button class="action" data-key="poster" id="poster"></button>
+ <button data-key="erase" id="erase"></button><p id="notice" role="status"></p>
+</section>
+</main>
+<footer><a href="#cover" data-key="back"></a> <span>Living Yearbook · Li Mohan</span></footer>
+<dialog aria-labelledby="story"><form method="dialog"><button id="close" autofocus>×</button></form><article></article></dialog>
+<script type="application/json" id="data">/*BOOK*/</script>
+<script src="app.js"></script>
+</html>
