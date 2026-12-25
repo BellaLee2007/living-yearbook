@@ -116,3 +116,11 @@ article button{border:1px solid;border-radius:40px;margin:0 6px 6px 0}
 [data-theme=experimental] #cover{background:radial-gradient(ellipse at 35% 35%,#efcad6,transparent 58%),linear-gradient(110deg,#efefff,#afa7ff)}
 [data-theme=experimental] h1{font-weight:bold;letter-spacing:-.06em}
 @media(max-width:740px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gallery button{aspect-ratio:.84}#gallery span{font-size:1rem;padding:45px 9px 10px}}
+
+#identity:not(:empty){border-block:1px solid #27213944;margin-block:24px;padding-block:22px;display:flow-root}
+#identity img{float:right;width:min(28vw,175px);height:auto;margin:0 0 12px 18px}
+#identity h3{font-size:clamp(1.5rem,4vw,3rem);margin:0;font-weight:400}
+#identity small{letter-spacing:0;text-transform:none}
+#ratio{font:inherit;padding:10px;margin:5px 10px 5px 0;border:1px solid;border-radius:32px;background:none;color:inherit}
+.guide{display:inline-block;width:36px;height:36px;vertical-align:middle;margin-right:5px;border-radius:100%;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3px) rotate(-8deg)}}

@@ -1,0 +1,12 @@
+const assert = require('node:assert/strict')
+const match = require('../skills/living-yearbook/assets/site/persona.js')
+const sample = require('../skills/living-yearbook/assets/sample/book.json')
+const scores = flags => match(sample,Object.fromEntries(flags.map(([n,f])=>[sample.events[n].id,f])))
+assert.equal(scores([]),null)
+const all = {there:true}
+assert.equal(scores([[3,all],[1,all]]).type.id,'sailor')
+assert.equal(scores([[3,all],[4,all]]).type.id,'keeper')
+assert.equal(scores([[0,all],[1,all]]).tie,true)
+assert.equal(scores([[0,all],[1,{favorite:true}]]).type.id,'sailor')
+assert.equal(scores([[0,{liked:true,saved:true}]]).score,5)
+console.log('Matching checks passed')

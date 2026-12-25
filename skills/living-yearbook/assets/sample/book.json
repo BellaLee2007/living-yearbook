@@ -39,7 +39,10 @@
       },
       "image": "print-0.webp",
       "approved": true,
-      "source": "Fictional field journal 03-08"
+      "source": "Fictional field journal 03-08",
+      "traits": [
+        "observer"
+      ]
     },
     {
       "id": "night-03-20",
@@ -58,7 +61,10 @@
       },
       "image": "print-1.webp",
       "approved": true,
-      "source": "Fictional field journal 03-20"
+      "source": "Fictional field journal 03-20",
+      "traits": [
+        "sailor"
+      ]
     },
     {
       "id": "night-06-17",
@@ -77,7 +83,10 @@
       },
       "image": "print-2.webp",
       "approved": true,
-      "source": "Fictional field journal 06-17"
+      "source": "Fictional field journal 06-17",
+      "traits": [
+        "sailor"
+      ]
     },
     {
       "id": "night-08-12",
@@ -96,7 +105,11 @@
       },
       "image": "print-3.webp",
       "approved": true,
-      "source": "Fictional field journal 08-12"
+      "source": "Fictional field journal 08-12",
+      "traits": [
+        "observer"
+      ],
+      "common": true
     },
     {
       "id": "night-08-13",
@@ -115,7 +128,10 @@
       },
       "image": "print-4.webp",
       "approved": true,
-      "source": "Fictional field journal 08-13"
+      "source": "Fictional field journal 08-13",
+      "traits": [
+        "keeper"
+      ]
     },
     {
       "id": "night-12-18",
@@ -134,7 +150,10 @@
       },
       "image": "print-5.webp",
       "approved": true,
-      "source": "Fictional field journal 12-18"
+      "source": "Fictional field journal 12-18",
+      "traits": [
+        "keeper"
+      ]
     }
   ],
   "modules": [
@@ -144,5 +163,49 @@
     "archive",
     "journey"
   ],
-  "theme": "editorial"
+  "theme": "editorial",
+  "personality": {
+    "commonWeight": 0.2,
+    "weights": {
+      "there": 5,
+      "saved": 4,
+      "liked": 1,
+      "favorite": 12
+    },
+    "types": [
+      {
+        "id": "observer",
+        "name": {
+          "en": "Sky watcher",
+          "zh": "观星人"
+        },
+        "description": {
+          "en": "You stay long enough to see the sky change.",
+          "zh": "你愿意多等一会儿，看看星空的变化。"
+        }
+      },
+      {
+        "id": "sailor",
+        "name": {
+          "en": "Tide reader",
+          "zh": "逐潮者"
+        },
+        "description": {
+          "en": "You remember the crossings as much as the destination.",
+          "zh": "你记得目的地，也记得路上的每一趟船。"
+        }
+      },
+      {
+        "id": "keeper",
+        "name": {
+          "en": "Keeper of small things",
+          "zh": "拾光者"
+        },
+        "description": {
+          "en": "You leave clues for the next person to come along.",
+          "zh": "你总会替下一个到来的人留下一点线索。"
+        }
+      }
+    ]
+  }
 }

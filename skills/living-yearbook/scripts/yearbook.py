@@ -11,6 +11,7 @@ from datetime import date
 from pathlib import Path
 
 from PIL import Image, ImageOps
+from personality import configure, illustration_kit
 
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
@@ -167,7 +168,13 @@ def validate(root, raw, dest=None):
         book["numbers"] = []
     if "letter" not in modules:
         book.pop("letter")
-    inspect_images(root, public, dest)
+    art = configure(raw, book, bilingual, records, require)
+    guide = raw.get("guide")
+    if isinstance(guide,dict) and guide.get("approved") is True:
+        book["guide"] = dict(id="guide", image=guide.get("image"),
+                             alt=bilingual(guide.get("alt"),"guide"))
+        art.append(book["guide"])
+    inspect_images(root, public+art, dest)
     print(f"{len(public)} published entries / {len(events)-len(public)} drafts / "
           f"{len(numbers)} reviewed numbers")
     return book
@@ -210,6 +217,10 @@ def build(root, out, kit, archive, theme=None):
         (stage / "index.html").write_text(html.replace("/*BOOK*/", encoded), encoding="utf8")
         for name in ["app.js", "style.css"]:
             shutil.copyfile(kit / name, stage / name)
+        if (kit/"persona.js").is_file():
+            script = stage/"app.js"
+            script.write_text((kit/"persona.js").read_text(encoding="utf8")+"\n"+
+                              script.read_text(encoding="utf8"),encoding="utf8")
         if archive:
             with zipfile.ZipFile(out, "x", compression=zipfile.ZIP_DEFLATED) as z:
                 for path in sorted(stage.rglob("*")):
@@ -223,9 +234,11 @@ def build(root, out, kit, archive, theme=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
-    for action in ["init", "check", "build", "update", "package"]:
+    for action in ["init", "check", "build", "update", "package", "art-kit"]:
         cmd = subs.add_parser(action)
         cmd.add_argument("project", type=Path)
+        if action == "art-kit":
+            cmd.add_argument("--out",type=Path,required=True)
         if action == "init":
             cmd.add_argument("--sample", action="store_true", help="copy the fictional example")
         if action in ("build", "package"):
@@ -237,7 +250,9 @@ def main():
             cmd.add_argument("--apply", action="store_true", help="save validated full-row replacements")
     args = parser.parse_args()
     root = args.project
-    if args.action == "init":
+    if args.action == "art-kit":
+        illustration_kit(load(root/"book.json"), args.out, require)
+    elif args.action == "init":
         initialize(root, args.sample)
     elif args.action == "check":
         validate(root, load(root / "book.json"))

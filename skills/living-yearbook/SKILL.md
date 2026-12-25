@@ -35,3 +35,5 @@ Resolve these paths relative to this SKILL.md. Run from a writable project works
 Open preview/index.html. The sample is fictional. Start real work with init without --sample, then populate book.json and media/. Pass --kit PATH for an independent copy of assets/site when customizing code. Use the CLI's --help for details.
 
 Check the actual rendered result, both languages, the shortest and longest month, one detail, persisted marks, reduced motion and keyboard operation. Test publication separately from the local preview. Report evidence, uncertainties and which version is live. Building a ZIP does not publish it.
+
+For opt-in matching, branded guides, art prompts or poster options, use [personality configuration](references/community.md#personality-configuration--v04). Simulate before release.

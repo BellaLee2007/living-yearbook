@@ -6,13 +6,13 @@ const enabled = name => book.modules.includes(name)
 const key = 'living-yearbook/' + book.id + '/' + book.year
 const words = {
   en: {log:'Through the year', mine:'My journey', open:'Explore the year ↓', letter:'A letter for you',
-    prints:'Contact sheet', album:'In pictures', archive:'Archive', search:'Search stories in both languages',
+    favorite:'My favorite', liked:'Like', tie:'A close call. Pick a favorite to break the tie.', reason:'Inspired by ', prints:'Contact sheet', album:'In pictures', archive:'Archive', search:'Search stories in both languages',
     more:'Show more', none:'No matches. Try another word.', private:'On this device', poster:'My poster', download:'Download PNG', hint:'You can also press and hold the image to save it.', erase:'Clear marks', confirm:'Clear your marks for this book?',
     back:'Back to the cover ↑', there:'I was there', saved:'Save', next:'Next month →', prev:'← Previous month',
     right:'More →', left:'← Back', close:'Close', empty:'Open a story and save a moment to begin.',
     blocked:'Storage is unavailable. Marks last until this page closes.', edition:'Field notes', timeline:'Stories'},
   zh: {log:'时光长廊', mine:'我的旅程', open:'翻开年鉴 ↓', letter:'给你的一封信',
-    prints:'影像手记', album:'主题相册', archive:'档案馆', search:'搜索中英文标题或正文',
+    favorite:'年度挚爱', liked:'喜欢', tie:'两种倾向很接近，试着选一篇年度挚爱吧。', reason:'来自你的选择 · ', prints:'影像手记', album:'主题相册', archive:'档案馆', search:'搜索中英文标题或正文',
     more:'查看更多', none:'没找到这段回忆，试试其他关键词。', private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场和收藏记录？',
     back:'回到封面 ↑', there:'我在场', saved:'收藏', next:'下月 →', prev:'← 上月',
     right:'继续 →', left:'← 往前', close:'关闭', empty:'翻开一篇故事，收藏一个瞬间，开始你的旅程。',
@@ -24,7 +24,7 @@ try {
   const previous = JSON.parse(localStorage.getItem(key) || '{}')
   for (const event of book.events) {
     const flags = previous?.[event.id]
-    if (flags && typeof flags === 'object') marks[event.id] = {there:flags.there===true, saved:flags.saved===true}
+    if (flags && typeof flags === 'object') marks[event.id] = {there:flags.there===true, saved:flags.saved===true,liked:flags.liked===true,favorite:flags.favorite===true}
   }
 } catch { blocked = true }
 const text = obj => obj[locale]
@@ -65,10 +65,12 @@ function detail(event) {
   const title = element('h2', text(event.title))
   title.id = 'story'
   copy.append(element('small', event.date), title, element('p', text(event.body)))
-  if (enabled('journey')) for (const flag of ['there','saved']) {
+  if (enabled('journey')) for (const flag of ['there','saved','liked','favorite']) {
     const control = button(word(flag), () => {
       const state = marks[event.id] ??= {}
-      state[flag] = !state[flag]
+      const value = !state[flag]
+      if (flag === 'favorite') Object.values(marks).forEach(m => m.favorite = false)
+      state[flag] = value
       control.setAttribute('aria-pressed', String(state[flag]))
       save()
     }, !!marks[event.id]?.[flag])
@@ -143,7 +145,7 @@ rail.addEventListener('wheel',e => {
   }
 },{passive:false})
 function selection() {
-  return book.events.filter(e => marks[e.id]?.there || marks[e.id]?.saved)
+  return book.events.filter(e => Object.values(marks[e.id] || {}).some(Boolean))
 }
 function journey() {
   const kept = selection()
@@ -155,28 +157,49 @@ function journey() {
     : attended+' attended · '+saved+' saved · '+count+' '+(count===1?'month':'months')
   $('notice').textContent = blocked ? word('blocked') : ''
   $('kept').replaceChildren(...kept.map(e => button(text(e.title), () => detail(e))))
-  $('poster').hidden = $('erase').hidden = !kept.length
+  const identity = $('identity')
+  identity.replaceChildren()
+  const match = matchPersona(book,marks)
+  if (match?.tie) identity.textContent = word('tie')
+  else if (match) {
+    if (match.type.image) {
+      const img = element('img')
+      img.src = match.type.image
+      img.alt = text(match.type.name)
+      identity.append(img)
+    }
+    identity.append(element('h3',text(match.type.name)),element('p',text(match.type.description)),
+      element('small',word('reason')+match.reasons.slice(0,2).map(r=>text(r.event.title)).join(' · ')))
+  }
+  $('ratio').hidden = $('poster').hidden = $('erase').hidden = !kept.length
 }
 $('erase').onclick = () => {
   if (confirm(word('confirm'))) { marks = Object.create(null); save() }
 }
-$('poster').onclick = () => {
+$('poster').onclick = async () => {
+  const match = matchPersona(book, marks)
+  const chosen = selection().sort((a,b) => Number(!!marks[b.id].favorite)-Number(!!marks[a.id].favorite)).slice(0,7)
+  const cover = new Image()
+  const image = match?.type?.image || chosen.find(e=>e.image)?.image
+  if (image && !location.protocol.startsWith('file')) {
+    cover.src = image
+    await cover.decode().catch(()=>{})
+  }
+  if (dialog.open) return
   const canvas = element('canvas')
   canvas.width = 1080
-  canvas.height = 1440
+  canvas.height = $('ratio').value==='9:16' ? 1920 : 1440
   const ctx = canvas.getContext('2d')
   ctx.fillStyle = '#282138'
-  ctx.fillRect(0,0,1080,1440)
+  ctx.fillRect(0,0,1080,canvas.height)
   function line(value,y,size,color='#fff4de') {
     ctx.font = size+'px Georgia, serif'
     ctx.fillStyle = color
     ctx.fillText(value,80,y,920)
   }
   line(text(book.title),150,75)
-  line(book.year+'  /  '+word('mine'),245,54,'#ffc691')
-  const chosen = selection().slice(0,7)
-  const cover = $('hero').querySelector('img')
-  const height = 880 - chosen.length*113
+  line(book.year+'  /  '+(match?.type ? text(match.type.name) : word('mine')),245,54,'#ffc691')
+  const height = canvas.height - 560 - chosen.length*113
   if (cover?.naturalWidth && height > 120) {
     const crop = Math.min(cover.naturalHeight,cover.naturalWidth*height/920)
     const width = crop*920/height
@@ -187,7 +210,7 @@ $('poster').onclick = () => {
     line(e.date.slice(5),380+height+i*113,31,'#ffc691')
     line(text(e.title),435+height+i*113,48)
   })
-  line($('recap').textContent,1350,39)
+  line($('recap').textContent,canvas.height-90,39)
   const link = element('a',word('download'))
   link.className = 'action'
   link.download = book.id+'-'+book.year+'.png'
@@ -245,6 +268,11 @@ function render() {
   document.querySelector('details').hidden = !enabled('letter')
   $('letter').textContent = book.letter ? text(book.letter) : ''
   $('mine').hidden = document.querySelector('a[href="#mine"]').hidden = !enabled('journey')
+  if (book.guide) {
+    const img = picture(book.guide)
+    img.className = 'guide'
+    $('home').prepend(img)
+  }
   extras()
   $('hero').replaceChildren(picture(book.events[0]))
   $('close').setAttribute('aria-label',word('close'))
