@@ -16,6 +16,8 @@ ASSETS = Path(__file__).resolve().parents[1] / "assets"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 MEDIA = re.compile(r"[A-Za-z0-9_-]+\.(?:jpg|jpeg|webp|png)", re.I)
 LANGS = ("en", "zh")
+THEMES = ("editorial", "scrapbook", "cinematic", "wrapped", "storybook", "museum", "minimal", "experimental")
+MODULES = ("letter", "numbers", "album", "archive", "journey")
 
 
 def require(ok, message):
@@ -118,6 +120,12 @@ def validate(root, raw, dest=None):
     book = {"id": raw["id"], "year": year}
     for key in ("title", "letter"):
         book[key] = bilingual(raw.get(key), key)
+    theme = raw.get("theme", "editorial")
+    require(theme in THEMES, "Unknown visual theme")
+    modules = raw.get("modules", ["letter","numbers","journey"])
+    require(isinstance(modules,list) and all(m in MODULES for m in modules)
+            and len(set(modules)) == len(modules), "Unknown or duplicate module")
+    book.update(theme=theme, modules=modules)
     public = []
     events = records(raw.get("events"), "events")
     for key, event in events.items():
@@ -155,6 +163,10 @@ def validate(root, raw, dest=None):
                     f"{key} event count or references need review")
         numbers.append({"value": value, "caption": bilingual(item.get("caption"), key)})
     book["numbers"] = numbers
+    if "numbers" not in modules:
+        book["numbers"] = []
+    if "letter" not in modules:
+        book.pop("letter")
     inspect_images(root, public, dest)
     print(f"{len(public)} published entries / {len(events)-len(public)} drafts / "
           f"{len(numbers)} reviewed numbers")
@@ -181,14 +193,17 @@ def update(root, patch, apply):
         print("Dry run. No source files changed.")
 
 
-def build(root, out, kit, archive):
+def build(root, out, kit, archive, theme=None):
     require(not out.exists() and not out.is_symlink(), "Choose a fresh output path")
     require(root.resolve() not in out.resolve().parents, "Keep releases outside the source folder")
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp) / "site"
         (stage / "media").mkdir(parents=True)
-        book = validate(root, load(root / "book.json"), stage)
+        raw = load(root / "book.json")
+        if theme:
+            raw["theme"] = theme
+        book = validate(root, raw, stage)
         html = (kit / "index.html").read_text(encoding="utf8")
         require(html.count("/*BOOK*/") == 1, "kit needs one /*BOOK*/ marker")
         encoded = json.dumps(book, ensure_ascii=True).replace("<", "\\u003c")
@@ -216,6 +231,7 @@ def main():
         if action in ("build", "package"):
             cmd.add_argument("--out", type=Path, required=True, help="new folder or package ZIP path")
             cmd.add_argument("--kit", type=Path, default=ASSETS / "site")
+            cmd.add_argument("--theme", choices=THEMES, help="preview a style without editing the project")
         if action == "update":
             cmd.add_argument("patch", type=Path)
             cmd.add_argument("--apply", action="store_true", help="save validated full-row replacements")
@@ -228,7 +244,7 @@ def main():
     elif args.action == "update":
         update(root, load(args.patch), args.apply)
     else:
-        build(root, args.out, args.kit, args.action == "package")
+        build(root, args.out, args.kit, args.action == "package", args.theme)
 
 
 if __name__ == "__main__":

@@ -71,3 +71,48 @@ article button{border:1px solid;border-radius:40px;margin:0 6px 6px 0}
  .stat p{margin-bottom:0}section{padding-block:58px}small{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+#log{transition:background-color .7s}
+#log[data-season=spring]{background:#fff0e8}
+#log[data-season=summer]{background:#e8f3e9}
+#log[data-season=autumn]{background:#fae7c9}
+#log[data-season=winter]{background:#edf1fa}
+#album{background:var(--ink);color:var(--paper)}
+#album small{color:#ffc691}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:24px}
+#gallery button{display:grid;position:relative;padding:0;overflow:hidden;text-align:left;aspect-ratio:1.35}
+#gallery span{position:absolute;inset:auto 0 0;padding:52px 18px 18px;background:linear-gradient(transparent,#100d22df);font:1.25rem Georgia,serif;color:white}
+#gallery img{transition:transform .55s}
+#gallery button:is(:hover,:focus-visible) img{transform:scale(1.07)}
+#find{display:block;font:inherit;color:inherit;background:none;border:0;border-bottom:2px solid;width:100%;padding:14px 0;margin-bottom:18px}
+#matches button{display:grid;grid-template-columns:auto 1fr auto;gap:4vw;width:100%;text-align:left;align-items:center;padding:18px 0;border-bottom:1px solid #27213940;overflow-wrap:anywhere}
+#matches small{letter-spacing:0;white-space:nowrap}
+.arrive{animation:arrive .8s cubic-bezier(.16,.8,.2,1)}
+@keyframes arrive{from{transform:perspective(750px) rotateX(45deg) scale(.55);opacity:.2}}
+[data-theme=scrapbook]{--paper:#fcf4dc;--ink:#253c38;--red:#983d25}
+[data-theme=scrapbook] #cover{background-image:radial-gradient(#b98d6140 1px,transparent 1px);background-size:17px 17px}
+[data-theme=scrapbook] #hero{border-radius:0;border:13px solid white;border-bottom-width:48px;transform:rotate(3deg);box-shadow:0 16px 22px #18141331}
+[data-theme=scrapbook] .card:nth-child(odd){transform:rotate(-2deg)}
+[data-theme=cinematic]{--paper:#fff9eb;--ink:#101825;--red:#9d3923}
+[data-theme=cinematic] #cover{display:flex;position:relative;isolation:isolate;background:var(--ink);color:white;min-height:90svh}
+[data-theme=cinematic] #cover>div{max-width:760px}
+[data-theme=cinematic] #hero{position:absolute;inset:0;aspect-ratio:auto;width:100%;height:100%;border-radius:0;z-index:-1;opacity:.42;box-shadow:none}
+[data-theme=cinematic] #cover small,[data-theme=cinematic] summary:hover{color:#ffe2b1}
+[data-theme=wrapped]{--paper:#ecff90;--ink:#321463;--red:#a21052;font-family:Arial,sans-serif}
+[data-theme=wrapped] h1{font-family:Arial,sans-serif;font-weight:900;text-transform:uppercase;transform:rotate(-4deg)}
+[data-theme=wrapped] #hero{border-radius:45% 6%;box-shadow:10px 10px var(--red)}
+[data-theme=wrapped] .stat strong{font-family:Arial,sans-serif;font-weight:900}
+[data-theme=storybook]{--paper:#fdf4e8;--ink:#2f3b6b;--red:#914126}
+[data-theme=storybook] #hero{border-radius:50%;aspect-ratio:1;outline:1px dashed var(--red);outline-offset:14px}
+[data-theme=storybook] h1{font-style:italic}
+[data-theme=museum]{--paper:#eee9df;--ink:#202a23;--red:#48563e}
+[data-theme=museum] #hero{border:24px solid #fffefa;box-shadow:0 10px 32px #24211b30;border-radius:0}
+[data-theme=museum] .card{box-shadow:none;background:none;border-top:1px solid;border-radius:0;transform:none}
+[data-theme=minimal]{--paper:white;--ink:#161616;--red:#424242;font-family:Arial,sans-serif}
+[data-theme=minimal] #hero{border-radius:0;box-shadow:none;aspect-ratio:1.3}
+[data-theme=minimal] .card{box-shadow:none;transform:none;background:white}
+[data-theme=experimental]{--paper:#f2f1ff;--ink:#1e1642;--red:#6129aa}
+[data-theme=experimental] #hero{border-radius:0;clip-path:polygon(15% 0,100% 0,85% 100%,0 92%)}
+[data-theme=experimental] #cover{background:radial-gradient(ellipse at 35% 35%,#efcad6,transparent 58%),linear-gradient(110deg,#efefff,#afa7ff)}
+[data-theme=experimental] h1{font-weight:bold;letter-spacing:-.06em}
+@media(max-width:740px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#gallery button{aspect-ratio:.84}#gallery span{font-size:1rem;padding:45px 9px 10px}}

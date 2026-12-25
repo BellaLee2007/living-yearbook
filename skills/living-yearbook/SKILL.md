@@ -10,7 +10,7 @@ Match the user's language. Work from the year, organization, readership, materia
 ## Choose the starting point
 
 - **Existing project** — Inspect the current site, data, build instructions and saved-state keys first. Preserve its stack and custom interactions. Use [maintenance](references/maintenance.md) for incremental changes, release checks and rollback. Only use the included update command on projects with this kit's schema.
-- **New project** — Make an inventory, then propose an opening, a middle and an ending grounded in the material. Build the smallest complete journey first. The bundled starter works offline with Python 3.10+ and Pillow. Use [the data contract](references/data.md) to prepare its inputs.
+- **New project** — Make an inventory, then propose an opening, a middle and an ending grounded in the material. Build the smallest complete journey first. Preview alternative themes and choose modules using [starter controls](references/design.md#starter-controls--v03). The bundled starter works offline with Python 3.10+ and Pillow. Use [the data contract](references/data.md) to prepare its inputs.
 - **Specific chapter or critique** — Review the existing experience at a real desktop and phone width. Resolve the requested problem locally. See [design](references/design.md) for gesture, reading, narrative and accessibility decisions.
 
 ## Editorial pass

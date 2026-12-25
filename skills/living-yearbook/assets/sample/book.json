@@ -136,5 +136,13 @@
       "approved": true,
       "source": "Fictional field journal 12-18"
     }
-  ]
+  ],
+  "modules": [
+    "letter",
+    "numbers",
+    "album",
+    "archive",
+    "journey"
+  ],
+  "theme": "editorial"
 }

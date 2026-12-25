@@ -1,15 +1,19 @@
 'use strict'
 const $ = id => document.getElementById(id)
 const book = JSON.parse($('data').textContent)
+document.documentElement.dataset.theme = book.theme
+const enabled = name => book.modules.includes(name)
 const key = 'living-yearbook/' + book.id + '/' + book.year
 const words = {
   en: {log:'Through the year', mine:'My journey', open:'Explore the year ↓', letter:'A letter for you',
-    private:'On this device', poster:'My poster', download:'Download PNG', hint:'You can also press and hold the image to save it.', erase:'Clear marks', confirm:'Clear your marks for this book?',
+    prints:'Contact sheet', album:'In pictures', archive:'Archive', search:'Search stories in both languages',
+    more:'Show more', none:'No matches. Try another word.', private:'On this device', poster:'My poster', download:'Download PNG', hint:'You can also press and hold the image to save it.', erase:'Clear marks', confirm:'Clear your marks for this book?',
     back:'Back to the cover ↑', there:'I was there', saved:'Save', next:'Next month →', prev:'← Previous month',
     right:'More →', left:'← Back', close:'Close', empty:'Open a story and save a moment to begin.',
     blocked:'Storage is unavailable. Marks last until this page closes.', edition:'Field notes', timeline:'Stories'},
   zh: {log:'时光长廊', mine:'我的旅程', open:'翻开年鉴 ↓', letter:'给你的一封信',
-    private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场和收藏记录？',
+    prints:'影像手记', album:'主题相册', archive:'档案馆', search:'搜索中英文标题或正文',
+    more:'查看更多', none:'没找到这段回忆，试试其他关键词。', private:'仅在这台设备上', poster:'生成年度海报', download:'下载 PNG', hint:'也可以长按图片保存。', erase:'清空标记', confirm:'清空这本年鉴的在场和收藏记录？',
     back:'回到封面 ↑', there:'我在场', saved:'收藏', next:'下月 →', prev:'← 上月',
     right:'继续 →', left:'← 往前', close:'关闭', empty:'翻开一篇故事，收藏一个瞬间，开始你的旅程。',
     blocked:'当前无法使用本地存储，标记仅在本次打开期间有效。', edition:'年度手记', timeline:'故事'}
@@ -61,7 +65,7 @@ function detail(event) {
   const title = element('h2', text(event.title))
   title.id = 'story'
   copy.append(element('small', event.date), title, element('p', text(event.body)))
-  for (const flag of ['there','saved']) {
+  if (enabled('journey')) for (const flag of ['there','saved']) {
     const control = button(word(flag), () => {
       const state = marks[event.id] ??= {}
       state[flag] = !state[flag]
@@ -78,9 +82,11 @@ function monthLabel(index) {
   const m = +months[index]
   return locale === 'zh' ? m + '月' : new Date(2000,m-1,1).toLocaleString('en',{month:'short'})
 }
+const season = m => m<3 || m===12 ? 'winter' : m<6 ? 'spring' : m<9 ? 'summer' : 'autumn'
 function showMonth(index) {
   if (index < 0 || index >= months.length) return
   current = index
+  $('log').dataset.season = season(+months[current])
   Array.from($('months').children).forEach((b,i) => b.setAttribute('aria-pressed', String(i===index)))
   const active = $('months').children[index]
   $('months').scrollLeft = active.offsetLeft - $('months').offsetLeft - 24
@@ -197,6 +203,37 @@ $('poster').onclick = () => {
   dialog.showModal()
   dialog.scrollTop = 0
 }
+let limit = 12
+function results() {
+  const q = $('find').value.trim().toLocaleLowerCase()
+  const hits = book.events.filter(e => [e.date, ...Object.values(e.title), ...Object.values(e.body)]
+    .some(value => value.toLocaleLowerCase().includes(q)))
+  const rows = hits.slice(0,limit).map(e => {
+    const entry = button('', () => detail(e))
+    entry.append(element('small', e.date),element('span',text(e.title)),element('span','↗'))
+    return entry
+  })
+  $('matches').replaceChildren(...rows)
+  if (!rows.length) $('matches').textContent = word('none')
+  $('more').hidden = hits.length <= limit
+}
+$('find').oninput = () => { limit = 12; results() }
+$('more').onclick = () => { limit += 12; results() }
+function extras() {
+  $('archive').hidden = !enabled('archive')
+  if (enabled('archive')) results()
+  const images = book.events.filter(e => e.image)
+  $('album').hidden = !enabled('album') || !images.length
+  if (!$('album').hidden) {
+    $('gallery').replaceChildren(...images.map(e => {
+      const card = button('', () => detail(e))
+      const photo = picture(e)
+      photo.loading = 'lazy'
+      card.append(photo, element('span',text(e.title)))
+      return card
+    }))
+  }
+}
 function render() {
   document.documentElement.lang = locale
   document.title = text(book.title)+' · '+book.year
@@ -205,7 +242,10 @@ function render() {
   $('lang').textContent = locale==='en'?'中文':'EN'
   $('edition').textContent = word('edition')+'   /   '+book.year
   document.querySelector('h1').textContent = text(book.title)
-  $('letter').textContent = text(book.letter)
+  document.querySelector('details').hidden = !enabled('letter')
+  $('letter').textContent = book.letter ? text(book.letter) : ''
+  $('mine').hidden = document.querySelector('a[href="#mine"]').hidden = !enabled('journey')
+  extras()
   $('hero').replaceChildren(picture(book.events[0]))
   $('close').setAttribute('aria-label',word('close'))
   $('numbers').replaceChildren(...book.numbers.map(item => {
@@ -215,11 +255,21 @@ function render() {
     number.style.fontSize = Math.min(1, 2.25/String(item.value).length)+'em'
     block.style.fontSize = 'min(32vw, 480px)'
     block.append(number,element('p',text(item.caption)))
+    if (motion() === 'smooth' && 'IntersectionObserver' in window) {
+      const once = new IntersectionObserver(entries => {
+        if (!entries[0].isIntersecting) return
+        once.disconnect()
+        number.classList.add('arrive')
+      })
+      once.observe(block)
+    }
     return block
   }))
   $('months').replaceChildren(...months.map((m,i) => button(monthLabel(i),() => showMonth(i))))
   rail.setAttribute('aria-label',word('timeline'))
+  const position = rail.scrollLeft
   showMonth(current)
+  rail.scrollLeft = position
   journey()
 }
 $('lang').onclick = () => { locale = locale==='en'?'zh':'en'; render() }
