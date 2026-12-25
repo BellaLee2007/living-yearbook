@@ -1,6 +1,6 @@
 # Personal memories and shared contributions
 
-The bundled site stores attendance and saved stories under a per-book, per-year key in the current browser. It also works in memory if storage is denied. Clearing browser data or moving domains can lose the marks. No account, analytics, submission endpoint or public database is included.
+The bundled site stores attendance and saved stories under a per-book, per-year key in the current browser. It also works in memory if storage is denied. Clearing browser data or moving domains can lose the marks. The default build has no accounts or analytics. A separate server can host a shared, moderated guestbook.
 
 ## Optional extensions
 
@@ -22,3 +22,15 @@ See the sample book for a working definition. Define 2–48 types with unique id
 Use python scripts/yearbook.py art-kit BOOK --out art to make a prompt manifest and offline contact sheet for ten guide poses and all types. Provide your authorized reference to your image tool, place the named images next to preview.html and refresh. For use on the site, copy reviewed images into media. On a type set image plus artApproved true. For the header set guide with image, bilingual alt and approved true. The starter displays one guide pose. Other actions are for customized scenes. Type names and descriptions are public. No private identities belong in this file.
 
 Posters use the reader's favorite first, then the remaining selection in date order. 3:4 and 9:16 are available. Use HTTP to include photos. A file URL produces a text-only poster to avoid browser canvas restrictions.
+
+## Optional moderated notes · v0.6
+
+For a static or offline book leave wall disabled. To run the optional service, include "wall" in modules, install scripts/wall-requirements.txt and rebuild. The generated JS includes a same-origin form. Serve this build with the included server and persistent SQLite storage. A static host alone cannot run this module.
+
+Set LY_REVIEWERS through a private service environment. The JSON maps each individual alias to a role and key, for example {"editor":{"role":"reviewer","key":"<unique random secret>"},"owner":{"role":"admin","key":"<different random secret>"}}. Replace placeholders using a password manager. Use distinct random values of at least 32 ASCII characters. Do not commit or paste them into client code. Rotate keys and restart to revoke access.
+
+    python scripts/wall.py SITE --db PRIVATE/notes.sqlite --port 8080
+
+Open http://127.0.0.1:8080 and /review on the same host. A nickname is optional. Consent is required before submission. The public feed only returns approved notes. Reviewers may publish or hide, admins can also delete. Reported notes are prioritized in the queue. The browser stores an opaque receipt to withdraw a submission. Clearing journey marks leaves these receipts intact. If storage is unavailable keep the tab open. Provide an editor contact for readers who lose a receipt. Only text is supported.
+
+For shared access put the loopback Waitress service behind an HTTPS reverse proxy, pass --origin https://your-host.example with no trailing slash, preserve the original Origin and prevent caching. The server limits posts and reports to 12 per minute per immediate source address. Behind a proxy this can be a shared limit. Configure appropriate edge limits for large audiences. Keep a private database per book/year, back up SQLite consistently and restrict the review page to trusted staff. Retention, backups and consent are the operator's responsibility. Test moderation and removal in staging first.

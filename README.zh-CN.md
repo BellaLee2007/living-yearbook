@@ -8,6 +8,8 @@
 
 作者 **Li Mohan**。这个项目源自清华大学紫荆书院 2026 数字年鉴的制作经历。仓库包含一套给 AI Agent 使用的工作指南、一组本地数据处理工具和一份可以直接运行的中英双语网站。
 
+**v0.6** · [多人留言审核](skills/living-yearbook/references/community.md) · [视觉预设](skills/living-yearbook/references/design.md) · [浏览器验收](skills/living-yearbook/references/qa.md)
+
 **v0.2** · [导入 Excel、CSV，合并推文并核对活动](skills/living-yearbook/references/intake.md)。
 
 ## 安装 Skill
@@ -68,12 +70,12 @@ python skills/living-yearbook/scripts/yearbook.py package my-book --out release.
 | [个人旅程](skills/living-yearbook/references/community.md) | 在本设备记录在场和收藏，海报列出最多七篇故事，统计涵盖全部标记。 |
 | [后续维护](skills/living-yearbook/references/maintenance.md) | 增量更新、发布验收、保留读者标记和部署建议。 |
 
-[紫荆书院年鉴](https://zijing-yearbook-2026-pages.pages.dev/)是独立制作的线上案例。学校品牌、吉祥物、真实同学录和后台配置均未收入仓库。读取秀米或微信公众号需要使用者提供授权访问环境或导出资料。多人留言审核、专属人格系统和云端部署需要结合具体项目实现。
+[紫荆书院年鉴](https://zijing-yearbook-2026-pages.pages.dev/)是独立制作的线上案例。学校品牌、吉祥物、真实同学录和后台配置均未收入仓库。读取秀米或微信公众号需要使用者提供授权访问环境或导出资料。跨设备留言需单独运行审核服务。
 
 ## 隐私与贡献
 
 书名、来信和审核通过的内容会公开。来源备注和草稿留在本地。发布前请复核文案、图片中的个人信息和使用许可，只上传生成的成品目录。请勿提交真实名单、登录凭证和后台导出文件。
 
-欢迎提交改进。请使用虚构数据，并提供可复现的例子。提交前运行 `python -m unittest discover -s tests -v` 和 `node --check skills/living-yearbook/assets/site/app.js`。涉及交互时，请一并说明手机端的测试结果。
+欢迎提交改进。请使用虚构数据，并提供可复现的例子。提交前运行 `python -m pip install -r skills/living-yearbook/scripts/wall-requirements.txt`，再运行 `python -m unittest discover -s tests -v` 和 `node --check skills/living-yearbook/assets/site/app.js`。涉及交互时，请一并说明手机端的测试结果。
 
 **Li Mohan** · [MIT License](LICENSE) · 外部素材的权利归原权利人所有。

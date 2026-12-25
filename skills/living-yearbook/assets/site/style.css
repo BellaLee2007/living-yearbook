@@ -137,3 +137,11 @@ article button{border:1px solid;border-radius:40px;margin:0 6px 6px 0}
 #home{flex-shrink:0}
 #cover>div{min-width:0}
 header a{display:inline-flex;align-items:center;min-height:40px}
+
+#wall{max-width:940px;margin:auto}
+#wall form{display:grid;gap:16px}
+#wall input:not([type=checkbox]), #wall textarea{background:#ffffffa0;border:1px solid #29234155;padding:14px;font:inherit;min-width:0;width:100%}
+#wall textarea{min-height:130px;resize:vertical}
+#wall button{justify-self:start}
+#wall section{padding:24px 0;border-top:1px solid #28213955;overflow-wrap:anywhere}
+#wall section small{letter-spacing:normal;text-transform:none}

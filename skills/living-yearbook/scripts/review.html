@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Living Yearbook · Review</title>
+<style>
+body{max-width:780px;margin:6vh auto;padding:18px;color:#272139;background:#fbf3e3;font:18px/1.6 system-ui}
+h1{font:42px Georgia}button,input{padding:12px;margin:4px;background:white;border:1px solid;border-radius:6px}
+button{cursor:pointer}section{margin:2em 0;border-top:1px solid;padding-top:1em;overflow-wrap:anywhere}small{color:#74341b}
+</style>
+<h1>Review · 留言审核</h1>
+<input id="key" aria-label="Review key" type="password" autocomplete="off" placeholder="Key / 审核密钥">
+<button id="load">Load / 加载</button><button id="exit">Clear / 退出</button>
+<p role="status" id="status"></p><main></main>
+<script>
+const main=document.querySelector('main'),key=document.querySelector('#key'),info=document.querySelector('#status')
+let sequence=0
+async function review(op,id){
+ const run=++sequence
+ try {
+  const response=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key.value},body:JSON.stringify({op,id})})
+  if(run!==sequence)return
+  if(!response.ok)throw Error(response.status)
+  if(op!=='list')return review('list')
+  const data=await response.json()
+  if(run!==sequence)return
+  main.replaceChildren()
+  info.textContent=data.role+' · '+data.notes.length
+  for(const note of data.notes){
+   const row=document.createElement('section'),title=document.createElement('small'),p=document.createElement('p')
+   title.textContent=[note.state,note.author||'Anonymous','⚑ '+note.flags,note.assigned].filter(Boolean).join(' · ')
+   p.textContent=note.text
+   row.append(title,p)
+   for(const [action,label] of [['public','Approve / 公开'],['hidden','Hide / 隐藏'],['delete','Delete / 删除']]){
+    if(action==='delete'&&data.role!=='admin')continue
+    const b=document.createElement('button')
+    b.textContent=label
+    b.onclick=()=>{if(action!=='delete'||confirm('Delete permanently? 确认永久删除？'))review(action,note.id)}
+    row.append(b)
+   }
+   main.append(row)
+  }
+ }catch{main.replaceChildren();info.textContent='Check access or connection / 请检查权限与网络'}
+}
+document.querySelector('#load').onclick=()=>review('list')
+document.querySelector('#exit').onclick=()=>{++sequence;key.value='';main.replaceChildren();info.textContent=''}
+</script></html>

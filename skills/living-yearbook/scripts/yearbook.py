@@ -18,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 MEDIA = re.compile(r"[A-Za-z0-9_-]+\.(?:jpg|jpeg|webp|png)", re.I)
 LANGS = ("en", "zh")
 THEMES = ("editorial", "scrapbook", "cinematic", "wrapped", "storybook", "museum", "minimal", "experimental")
-MODULES = ("letter", "numbers", "album", "archive", "journey")
+MODULES = ("letter", "numbers", "album", "archive", "journey", "wall")
 
 
 def require(ok, message):
@@ -221,6 +221,9 @@ def build(root, out, kit, archive, theme=None):
             script = stage/"app.js"
             script.write_text((kit/"persona.js").read_text(encoding="utf8")+"\n"+
                               script.read_text(encoding="utf8"),encoding="utf8")
+        if "wall" in book["modules"]:
+            with (stage/"app.js").open("a",encoding="utf8") as stream:
+                stream.write("\n"+(kit/"wall.js").read_text(encoding="utf8"))
         if archive:
             with zipfile.ZipFile(out, "x", compression=zipfile.ZIP_DEFLATED) as z:
                 for path in sorted(stage.rglob("*")):

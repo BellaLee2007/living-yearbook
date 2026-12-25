@@ -19,3 +19,7 @@ release*/
 
 qa-report*/
 playwright-report/
+
+*.sqlite3*
+*.db-*
+*.sqlite-*

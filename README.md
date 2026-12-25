@@ -6,6 +6,8 @@
 
 **Turn a year of articles, photographs and field notes into a book people can explore together.** Living Yearbook is an Agent Skill with a working bilingual website starter. Created by **Li Mohan** while building the 2026 digital yearbook for Zijing College, Tsinghua University.
 
+**v0.6** · [Moderation and personalities](skills/living-yearbook/references/community.md) · [Themes](skills/living-yearbook/references/design.md) · [Browser QA](skills/living-yearbook/references/qa.md)
+
 **v0.2** · [Review and reconcile spreadsheets](skills/living-yearbook/references/intake.md).
 
 ## Install the skill
@@ -64,12 +66,12 @@ python skills/living-yearbook/scripts/yearbook.py package my-book --out release.
 | [Memory journey](skills/living-yearbook/references/community.md) | The starter keeps attendance and saves in the current browser. Posters list up to seven marked stories and summarize the full selection. |
 | [Updates and releases](skills/living-yearbook/references/maintenance.md) | Preserve IDs and personal marks, review changes, test a release and deploy to the host you choose. |
 
-The [Zijing College showcase](https://zijing-yearbook-2026-pages.pages.dev/) is a separate custom production. Its mascot, portraits, private archives, campus branding and server configuration are outside this repository. WeChat and Xiumi access requires authorized tools or user exports. Shared moderation, custom personalities and platform deployment require project-specific work.
+The [Zijing College showcase](https://zijing-yearbook-2026-pages.pages.dev/) is a separate custom production. Its mascot, portraits, private archives, campus branding and server configuration are outside this repository. WeChat and Xiumi access requires authorized tools or user exports. Shared notes require the optional moderation service.
 
 ## Privacy and contributions
 
 Review public text and visible image content yourself. Approved entries, the book title and the letter are public. Source notes and draft records stay in your working folder. Publish only the built output. Never commit rosters, credentials or private exports.
 
-Contributions are welcome. Use fictional fixtures, include a reproducible example and run `python -m unittest discover -s tests -v` and `node --check skills/living-yearbook/assets/site/app.js`. For interaction changes, include a small-screen check.
+Contributions are welcome. Use fictional fixtures, include a reproducible example and run `python -m pip install -r skills/living-yearbook/scripts/wall-requirements.txt`, then `python -m unittest discover -s tests -v` and `node --check skills/living-yearbook/assets/site/app.js`. For interaction changes, include a small-screen check.
 
 **Li Mohan** · [MIT License](LICENSE) · Rights to external materials remain with their owners.

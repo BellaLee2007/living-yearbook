@@ -23,6 +23,8 @@ For structured event imports, follow [spreadsheet intake](references/intake.md).
 4. Write in the community's own voice. Preserve preferred names in every language. Translate dates, controls, alternative text and share outputs. Never silently substitute guessed translations of names.
 5. Select modules that serve the evidence and audience. Let one interaction teach the next. For profiles, posters, public messages or submissions, see [personalization and consent](references/community.md).
 
+For multi-team reviews use [private handoffs](references/intake.md#team-handoff--v06). For a shared text wall see [moderation](references/community.md#optional-moderated-notes--v06). Keep the server off unless requested.
+
 ## Build and verify
 
 Resolve these paths relative to this SKILL.md. Run from a writable project workspace. Change the paths and filenames to suit the project.

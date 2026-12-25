@@ -274,6 +274,7 @@ function render() {
     $('home').prepend(img)
   }
   extras()
+  if (enabled("wall")) mountWall()
   $('hero').replaceChildren(picture(book.events[0]))
   $('close').setAttribute('aria-label',word('close'))
   $('numbers').replaceChildren(...book.numbers.map(item => {
